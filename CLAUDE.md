@@ -166,9 +166,9 @@ notices. See `AGENTS.md` `nextjs-agent-rules`.
 
 Global skills come from the kit (`~/Projects/claude-kit`,
 github.com/reelatlas/claude-kit): `orchestrate`, `tidy`, `ship`, `save`,
-`research-practice`, `sandbox-animation`, `sandbox-dataviz`, `sandbox-ux`.
-The project copies of the sandbox skills in `.claude/skills/` win while they
-exist; `run-konomi` stays a project skill.
+`research-practice`, `sandbox-animation`, `sandbox-dataviz`, `sandbox-ux`,
+`lessons`. The project copies of the sandbox skills were removed on
+2026-12-05 (the kit's read this Profile); `run-konomi` stays a project skill.
 
 ```
 gate: npx tsc --noEmit && npm run lint && npm test && npm run build
@@ -177,9 +177,11 @@ branch: wip-2026-10 until Sean merges; local main tracks origin/main again (2026
 commits: Conventional Commits; a visual change ships in its own commit so one revert removes it
 scratch: _sandbox/
 graduations: SANDBOX_GRADUATIONS.md
+practices: docs-and-hygiene, testing-gates-and-shipping, frontend-and-design-system, backend-and-data
 homes:
   design: DESIGN_SYSTEM.md
-  learnings: DESIGN_SYSTEM.md (lessons live in its logs; no separate file yet)
+  learnings: docs/LEARNINGS.md (the dated log, from 2026-12-05; component lessons stay in DESIGN_SYSTEM.md, as its table says)
+  plan: docs/PLAN.md
   state: CLAUDE.md "Pick up here" (created by the first save)
   research: docs/proposals/
 tokens: src/lib/konomi/tokens.ts, src/lib/konomi/themes.ts, src/app/globals.css

@@ -4,7 +4,7 @@ Committed register of ideas that graduated from `_sandbox/` (exploratory, gitign
 into real `src/` code. **Newest first.** Each row carries a **provenance tag** — grep it
 to find the code site, this row, and (while it still exists) the sandbox batch's
 `notes.md`. See the graduation-provenance protocol in
-`.claude/skills/_shared/sandbox-framework.md`.
+the kit's `skills/_shared/sandbox-framework.md` (`~/Projects/claude-kit`).
 
 | Date | Provenance tag | From (sandbox batch) | Concept | To (code) | What / why |
 | ---- | -------------- | -------------------- | ------- | --------- | ---------- |
