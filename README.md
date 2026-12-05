@@ -7,6 +7,10 @@ Live: `/anime` (AniList data) and `/film` (TMDB data). Each side is a
 catalog partition with its own tag pool and rules; the component tree and
 interaction model are shared (`src/lib/konomi/domain.ts`).
 
+Production: https://www.konomimix.com, my custom domain on Vercel
+(`konomimix.com` redirects there with a 308). A link to the live build is
+this one, never a guessed `*.vercel.app` address.
+
 ## Stack
 
 Next.js 16 (App Router, ISR) · React 19 · TypeScript strict · Tailwind 4 ·

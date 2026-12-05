@@ -918,6 +918,9 @@ queue w/ suggested homes / IA-pressure flags — rendered as an artifact board.
   still 202, every other cross-check unchanged, 14 chips render in the pool. A full
   section-audit script also verified all 34 kw sections live + in pillar_tree order,
   People×6 and Origin×4 populated, Genres 19, Sagas 594 — AUDIT CLEAN.
+  Lesson (2026-07-24): the cross-checks verified what was built, not the banked spec. A
+  build is audited against the config (`tag-rules/adapter-config.json`), not against its
+  own code.
 - **BUG FOUND & FIXED in verification**: 26 raw TMDB keyword strings carry stray trailing
   whitespace ("oil rig ") — promote + delta report now trim on read (the alias map holds
   trimmed forms; "exact corpus strings" = exact after whitespace normalization).

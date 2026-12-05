@@ -52,3 +52,17 @@ Newest at the bottom.
 - The lessons true of any project went to the kit on 2026-12-05 (its `docs/LEARNINGS.md`); the Claude Code memory files for konomi on sean-m1 hold drafts of my rules, and removing them is my call.
 
 **Promoted:** nothing: a pointer to where the lessons before this log stand
+
+### 2026-12-05: lessons carried over from the Claude Code memory files
+
+Each was in a memory file on sean-m1 and in no repo file; its own date is in parentheses.
+
+- **A link to the live build is `https://www.konomimix.com`, never a guessed `*.vercel.app` address** (2026-07-11). `konomi.vercel.app` answered 200 during a debugging session and was handed to me as the production URL for an on-device test; it was not my app's deployment. My words: "that is not the proper vercel link for my app, i can use konomimix.com which i have vercel push to." A preview URL is confirmed against its commit (`gh api repos/reelatlas/konomi/commits/<sha>/statuses`, or the Vercel dashboard), never by whether a guessed domain answers.
+- **A build is audited against the banked config, not against its own code** (2026-07-24). The first film promote shipped 11 of the 14 banked Reception tags, and every cross-check passed, because the checks verified what was built. I caught it by counting the live tab.
+- **A skill added mid-session is not found until a fresh session** (2026-07-15). Claude Code builds its skill registry at session start; invoking a skill in the session that created it returns `Unknown skill`. A new skill's discoverability is checked in a new session.
+- **The skill-creator eval tooling has three traps** (2026-07-15):
+  - it needs Python 3.10 or later; the system `python3` on sean-m1 is 3.9, and Homebrew's `python@3.13` runs it (`PYTHONPATH=<skill-creator-dir> /opt/homebrew/opt/python@3.13/bin/python3.13 -m scripts.run_eval …`)
+  - it runs from an isolated empty project with its own `.claude/`, not this repo, or the installed skills shadow the harness's temp command and score false misses
+  - `num-workers` stays at 2 or under; 10 rate-limited the nested `claude -p` calls and every score read 0
+
+**Promoted:** the live link: `README.md` (top, "Production"). The audit against the config: `DATA_SOURCING.md` ▸ "STEP ⑤ IMPLEMENTATION" ▸ "RECEPTION GAP FOUND & FIXED"; kit: pending. The skill registry and the skill-creator traps: nothing: tool lessons true of any project, with no home in this repo; kit: pending

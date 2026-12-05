@@ -59,6 +59,12 @@ Changing `data-theme` used to snap. It now **cross-fades the whole page**: `Kono
 
 **Weights:** `bold` (700), `black` (900) — via Tailwind's own `font-bold` / `font-black` utilities, which happen to match these exactly.
 
+**Anton has one weight (2026-07-12).** Anton loads weight 400 only, so `font-black` or `font-bold` on `.font-display` text is a synthesized bold: heavy and blurry in Safari.
+
+- `.font-display` carries `font-synthesis: none` (`globals.css`) as the guardrail; `RatingBadge` and `TagCountBadge` no longer ask for a heavier weight.
+- The heavy weights of `font-body` (Zen Kaku 900) and `font-mono` (IBM Plex 700) are real and stay.
+- No global `-webkit-font-smoothing`: my call. It was offered as an opt-in and not applied, since it changes typography app-wide.
+
 **Line-height:** `display` (0.86, tight display headlines), `tight` (1.05, card titles).
 
 **Size scale:**
@@ -341,12 +347,22 @@ The pool search (magnifier at the right end of the section tab strip → expands
 
 **First text input in the app** — the box recipe (24px height in the 30px row, thin ink border, surface bg, mono `text-sm`, `--subtext` placeholder, 200px open width) mirrors the small-control family rather than inventing a new treatment; treat it as the starting precedent for any future input.
 
+**The research and the calls behind search (2026-07-25; carried here from my session notes on 2026-12-05):**
+- **Mobbin research** (16 flows, 28 screens): Konomi is in the direct-entity-match family (Craft, Klook, Fabric), not query completions (YouTube). Letterboxd is the closest analog: scope pills under the field, person pages grouped by role.
+- **What it recommended**: in-place chip-grid filtering. Typing filters the grid; selection stays the normal chip toggle; no results page. The zero state is the popularity-sorted grid itself. The empty state names a cause-targeted remedy in the mixer's guided-error voice, and says so plainly when the corpus has no match.
+- **Taste and entity tags**: entity tags (people, franchises; under 1% coverage each) are constraints, not ingredients. In a 3-slot mix they are invisible at MIN MATCH 1 and determinative at 3.
+- **Franchise is a top-level section, not inside People**: People stays pure credit roles. The name "Collection" was rejected: it collides with a plausible future user-collections feature.
+- **Parked, explicitly not prioritized**: "3 taste slots + AND-entity slot(s)", kept for reference.
+- **Parked for a later `sandbox-ux` run**: tags as browsable tiles (Apple TV or Roku style), a natural fit for Franchise poster art.
+- **A v2 candidate I noted**: a merged cross-sub-tab grid during search. It wins when matches scatter across sub-tabs (one view against N clicks); its cost is the sub-tab strip changing meaning mid-search. Re-evaluate after living with v1.
+
 **V1 feel-test status + v2 parking lot (user notes 2026-07-25, UNRULED — recorded for the next session, not decisions):**
 - Shipped to `test/tag-search-v1`; user first impression positive, noticed **lag on localhost** — dev mode (unminified + HMR) is the likely bulk of it; re-test on a production build before treating as real. The uncapped grids remain the structural suspect if it persists.
 - **Keep**: Enter-toggles-unique ("genius" — user).
 - Wants: a **clear-search affordance** (✕ in the field) · **instruction** in the zero state or field about arrows/how finding works · **focus/centering logic** — scrolling the selected/landed item into better view, like the result-card tag area · a **match-count indicator** so users know whether to keep going · **selected-tags × search-mode badge conflict**: adding tags while searching makes tab/sub-tab badge counts read wrong — needs logic separating "selected" from "matching" (or not surfacing those sections in search mode) while keeping badges · **multi-role names**: De Niro lights Actors AND Producers — user asks for a way to differentiate so both don't just highlight (same question for results) · **section-NAME matching** ("time of year" the label) — user spotted the tension himself: an exact tag match would leave no tags visible under a name-matched section · **entity vs taste tags**: consider a separate color treatment.
 - **Global-search IA sketch (user, exploratory)**: search may graduate out of the pool panel into a **global search + TAG POOL button side by side** — either one triggers the tag-pool dropdown/edit area; with no query the POOL button is highlighted (browse mode, all data); typing flips the active state to the search control (pool fades) and the same section-highlight logic applies. Dropdown must **never overlap the bottom tag bar**, so drag/drop and click/remove stay available; tag affordances stay at the bottom for visibility and quick dragging from results. Rationale trail the user articulated: when search wasn't needed, all focus lived in the mixbar; search's arrival is what reopens the global IA question.
 - Process note: user wants a **process-log skill** later (capture idea→research→spec→build journeys with visuals for portfolio use); first instance = the search-v1 artifact.
+- The process logs published so far (links recorded 2026-07-27): search, https://claude.ai/code/artifact/d87c4771-c780-4813-8f27-4080db484899 · identity, https://claude.ai/code/artifact/88187ff1-5f39-480b-9fc5-d9570006d022 (the two link to each other) · sizing and header unification, https://claude.ai/code/artifact/7660e39a-3a40-46b4-b926-88a6331cd883. The sizing audit's shareable view is https://claude.ai/code/artifact/7fd2bca7-aede-485f-bba1-2c1a8c9fdfe7; `docs/audits/SIZING_AUDIT.md` stays canonical. The format: numbered kicker, masthead, eyebrow sections, qa blocks; a focused-insight register with screenshots or mocks per phase, not overly detailed.
 
 **Round 2 notes (user, 2026-07-25 afternoon — explicitly ROUGH STARTING POINTS to think through, examples not positions, nothing held firmly):**
 - **Prod feel-test result**: search "works amazingly"; lag persists on prod but reduced — **worst case = query active + resize-dragging the pool panel**, and the whole site feels it; anime side clean → item count is the cause; cap confirmed sensible. → RULED: **top 50 initial cap on People/Franchise ONLY** (per-section opt-in, not a global rule), top-N determined by the active global sort (popular/unpopular/a-z/z-a; sort label names may be renamed later; more sort options possible). **SHIPPED same day with progressive scroll-append + memoization — see the Perf bullet in the spec above.** Round-3 same day: fill-to-viewport append behavior KEPT as-is (user-ruled — unplanned but the mature infinite-scroll form; 50 is page size, not visible max), per-grid count lines deleted, universal pool-wide SearchCountLine added (see Perf bullet), empty-state copy reworded.
@@ -660,6 +676,21 @@ The KONOMI + ミックス wordmark is **SVG letter paths** now, not text — con
 **The reversal mechanism + a real lesson**: the Web Animations API flips `playbackRate` on the *same* CSS animations. Use the **synchronous `playbackRate` setter, not `updatePlaybackRate()`** — the latter is the async/smooth variant whose pending rate can linger un-applied on finished animations, which produced a real bug (a rehover after a sped-up finish replayed at the fast rate). A belt-and-braces effect also pins every fresh class-activation to 1×. Reduced motion: the animations simply never run (`animation: none` under the media query).
 
 **Watch item**: the 1px glow is a `drop-shadow` filter on animating paths — flagged for on-device WebKit scrutiny per house lore; dropping the filter from `.wm-stroke` is the fallback if it ever janks.
+
+### The app frame uses one gutter: `--space-2xl` (2026-07-11)
+
+My call: one consistent gutter everywhere, 24px. Every frame-level gap equals it, never a one-off value.
+
+- page top to masthead (expanded): the scroll wrapper's top padding
+- left and right edge to content: the root's `px` (on desktop the `max-w-[1280px] mx-auto` centering makes the visual side margin larger; that is expected, not a gutter)
+- masthead to recommendations (it was `--space-3xl`, 32px, until 2026-07-11)
+- recommendations to mixbar, compact included: the results section's bottom margin
+- page bottom to mixbar: the root's `pb`
+
+Two gotchas found live:
+
+- The masthead's `-0.5deg` tilt makes its gaps measure a few px off through `getBoundingClientRect()` (a rotated bounding box), though the applied value is 24px. See "A visual gap has to match the other gap's *rendered* distance" above.
+- The mixbar is `sticky bottom-0`, not `bottom-[space-2xl]`: the shell root's `overflow-hidden` is a scrollport, so a non-zero sticky offset pulls the bar 24px off the bottom (recommendations to mixbar went to 0, mixbar to page bottom to 48).
 
 ## THE IDENTITY CONTRACT — ids key everything, display strings key nothing
 
@@ -1641,6 +1672,13 @@ Once `recommend()`/`clearRecs()` compact locked cards to the front (see "Locked 
 **The `layoutDependency` anti-jank guard is load-bearing, not optional.** `layout` otherwise re-measures on *every* render that shifts a card's box — including a plain window resize reflowing the grid, which would make all five cards visibly slide around as you drag the window edge. `ResultCard` is passed `layoutDependency={displayedResults}` (the array reference, which only changes on a genuine reorder — a RECOMMEND, or a Clear ✕'s settle), so Motion measures+animates then and skips resize renders entirely. CDP-confirmed: after a settle, resizing 1280→1180 (both grid tier) produced `transform: none` on every card throughout — no spurious slide.
 
 **Timing across the two triggers.** On RECOMMEND the slide and the new cards' enter run together (both fire off the same `displayedResults` sync). On Clear ✕ it's sequential by construction: the non-locked cards first play their exit keyframe (`ty: 0→-8`, rising out) while the locked cards hold still (`displayedResults` still holds the full pre-clear set), and only when the settle timer syncs `displayedResults` to the compacted array do the locked cards FLIP-slide left into place — CDP-confirmed (`Bloom Into You tx:173→none`, `To Love Ru tx:519→none` after the ~450ms exit settled). This is "Path 1: animated reflow" — the lowest-risk version; an overlapping choreography (cleared cards popped out of flow so the locks slide *during* the fade, Motion `popLayout`) is a possible follow-up ("Path 2").
+
+**Path 2 was explored and parked (2026-07-13); it is not merged as it stands.** It lives on `origin/experiment/path2-overlap`.
+
+- What it does: cleared cards pop out of flow and exit in place while the locks slide, through `AnimatePresence mode="popLayout"`, so the two beats become one. CDP-verified.
+- It only works with `forwardRef` on `ResultCard`; without it `popLayout` silently does nothing.
+- Why parked: the polish is marginal and the cost is high. It brings back `AnimatePresence` (the enter-replay scar), puts transforms on the `<article>` (the iOS transform-free rule), and degrades the full-clear to empty path.
+- If revisited: prefer a manual out-of-flow overlay (measure and pin the cleared cards ourselves, reuse the existing CSS exit and Motion `layout`) over `popLayout`. It keeps `AnimatePresence` out and the article transform-free.
 
 ### `isExiting` must be checked before `isEntering` when picking the animation class/easing — confirmed live as a real bug, twice, under two different `isEntering` implementations
 
