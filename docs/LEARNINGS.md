@@ -65,4 +65,4 @@ Each was in a memory file on sean-m1 and in no repo file; its own date is in par
   - it runs from an isolated empty project with its own `.claude/`, not this repo, or the installed skills shadow the harness's temp command and score false misses
   - `num-workers` stays at 2 or under; 10 rate-limited the nested `claude -p` calls and every score read 0
 
-**Promoted:** the live link: `README.md` (top, "Production"). The audit against the config: `DATA_SOURCING.md` ▸ "STEP ⑤ IMPLEMENTATION" ▸ "RECEPTION GAP FOUND & FIXED"; kit: pending. The skill registry and the skill-creator traps: nothing: tool lessons true of any project, with no home in this repo; kit: pending
+**Promoted:** the live link: `README.md` (top, "Production"). The audit against the config: `DATA_SOURCING.md` ▸ "STEP ⑤ IMPLEMENTATION" ▸ "RECEPTION GAP FOUND & FIXED", and the kit's `practices/testing-gates-and-shipping.md` (T42). The skill registry and the skill-creator traps: nothing: tool lessons true of any project, with no home in this repo; they stand in the kit's `practices/pitfalls.md` ▸ claude-code
