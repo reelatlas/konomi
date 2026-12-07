@@ -171,7 +171,7 @@ github.com/reelatlas/claude-kit): `orchestrate`, `tidy`, `ship`, `save`,
 2026-12-05 (the kit's read this Profile); `run-konomi` stays a project skill.
 
 ```
-gate: npx tsc --noEmit && npm run lint && npm test && npm run build
+gate: npx tsc --noEmit && npm run lint && npm test && npm run build && node scripts/kit-shape.mjs
 deploy: push main deploys production (Vercel); a branch push builds a preview
 branch: wip-2026-10 until Sean merges; local main tracks origin/main again (2026-10-28). Push with `git push origin HEAD:wip-2026-10`, never a bare push from main
 commits: Conventional Commits; a visual change ships in its own commit so one revert removes it
@@ -184,6 +184,7 @@ homes:
   plan: docs/PLAN.md
   state: CLAUDE.md "Pick up here" (created by the first save)
   research: docs/proposals/
+  rules: AGENTS.md (hard rules, each a named block)
 tokens: src/lib/konomi/tokens.ts, src/lib/konomi/themes.ts, src/app/globals.css
 authorities:
   animation: Motion MCP (motion/react, never framer-motion)
