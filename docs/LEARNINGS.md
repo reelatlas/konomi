@@ -88,3 +88,13 @@ The driver's notes: `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" and "Test
 
 Audited: 2026-12-08 at 4e5d847, through "2026-12-08: the repo brought level with the kit: the design doc split, the first full tidy" (three entries, eleven lessons; every Promoted home read and found true by the session, not by a blind checker)
 Tidied: 2026-12-08 at 484ec21, full (fixed 14, for Sean 9, logged 4)
+
+### 2026-12-08: my answers to the pass's calls done: the index of AGENTS.md, the dead variants and props
+
+The record: `docs/proposals/2026-12-08-r30-level-with-kit.md` ▸ "My answers, done" (claude-kit R30).
+
+- **A rules home written as long blocks is read through its index's heading.** `AGENTS.md`'s blocks open with a `# ` title and hold `## ` headings, and the kit's tool marks a section "as written" only above a `##` to `######` heading, ending at the next heading of that level; so the blocks could not be marked without lines added inside each. The Profile's `rules:` line names the index's heading instead (`AGENTS.md "The rules, by id"`): the tool reads the five bullets and leaves the blocks alone, byte for byte. What it costs: the tool no longer reads the blocks' own list items, so a question finds a block only through its bullet's words, and the bullet's body names what the block holds.
+- **A constant a store imports stands in a file that does not import the store.** `ROLL_DURATION_MS` was in `RollingLabel.tsx`, which imports `animationDebugStore`; the store importing it back would have loaded the two in a circle, with the constant not yet set when the store's defaults are built. It moved to `rollTuning.ts`; `cardAnimTuning.ts` takes the store's ease type with a type-only import, which the build erases.
+
+**Promoted:** the index's heading: `CLAUDE.md` ▸ Profile, `homes.rules`, and the head of `AGENTS.md`; general, proposed for the kit's `reshape` skill ▸ "In a project", its last bullet (a rules home of long blocks: the index stands under a heading the Profile names, since an as-written mark cannot hold a block that opens with a `# ` title), kit: pending.
+The constant and the store: `src/components/konomi/rollTuning.ts` (its comment) and `cardAnimTuning.ts` (its first lines).

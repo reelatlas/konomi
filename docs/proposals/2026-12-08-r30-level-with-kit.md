@@ -62,36 +62,45 @@ is byte for byte those lines; line 1, the title, is the new doc's line 1. It pri
    - Keeping it as is: the blocks stand, found by name only in the raw file (the copy a session loads has the
      block markers stripped). Changing it: each block is found by id and by its moment.
    - Recommendation: say yes or reword the four; the reshape then runs as a piece of its own.
+   - **Answered 2026-12-08:** yes to the five headlines as drafted (KN1 to KN5). The reshape ran: `AGENTS.md` has the index "The rules, by id" above its three blocks, the blocks byte for byte (7,541 of 7,541 bytes, `docs/proposals/2026-12-08-r30/reshape/prove-index.py`), the Profile's `rules:` line naming the index, a blind read, the citations given their ids (`c494b4d`). Two notes of that read on headlines I had said yes to are in "My answers, done", below.
 2. **Which doc stands on fractional borders (R4).**
    - `AGENTS.md:57-60` says fractional values are fine for "hairline/`.5px` symmetric borders".
    - `DESIGN_SYSTEM/foundations.md:196` says "fractional border widths are rendering coin-flips — avoid them", after the 2.5px base width broke iOS dashed borders.
    - The code: `--border-hair: 1.5px` (`src/app/globals.css:144`, `tokens.ts:63`), kept on my ruling of 2026-07-26 ("--border-hair for badges/hairlines"), with two uses: `IconButton`'s `border="hair"` and the tab count badge in `SectionTabStrip.tsx:265`.
    - If `AGENTS.md` stands: nothing changes on screen; the design doc's rule becomes "a new weight is a whole pixel; the hairline is the one fractional width, kept by ruling". If the history stands: `--border-hair` goes from 1.5px to 1px (or 2px) at those two uses, and `AGENTS.md` loses "hairline/`.5px` symmetric borders".
    - Recommendation: `AGENTS.md` stands. My ruling kept the hairline on purpose, and the history's sentence was about a base width, not a hairline. R4 is then done.
+   - **Answered 2026-12-08:** go with the recommendation. `AGENTS.md` stands; the design doc's border rule says so, and R4 is in Done (`9e967e8`). Nothing changed on screen.
 3. **The shimmer rule's live example is gone.**
    - `AGENTS.md:35-37` names "MixerBar's `.is-animating` on `.mixbar-controls-row`" as where the promotion is toggled. 31e434c deleted that machinery; `MixerBar.tsx:323` never adds the class.
    - Left behind: two CSS rules nothing toggles (`src/app/globals.css:963-968`, with their comment at 937-959), and `AGENTS.md:62-63`'s "(below)", which points at nothing in that file (the account is in `DESIGN_SYSTEM/mixer-bar.md`).
    - Before: "toggle the promotion class on only for the open/close/snap/drag animation (MixerBar's `.is-animating` on `.mixbar-controls-row`)". After, as I would put it: "...(as MixerBar's edit panel did with `.is-animating` until that panel was deleted; `DESIGN_SYSTEM/mixer-bar.md`)".
    - Recommendation: keep the rule, reword the example as history, drop "(below)", and remove the two dead CSS rules. No pixel changes: nothing sets the class.
+   - **Answered 2026-12-08:** go with the recommendation. The example reads as history, "(below)" is gone, and the two dead CSS rules are removed with their comment; `c55005a` holds them (`26eed6d`). Left, not in the call: the row's base `transition`, which does nothing (R27).
 4. **Card and roll timings: the `*Tuning.ts` constants are read by nothing.**
    - `AGENTS.md` ("Always"): "Keep timing/easing as named constants in a `*Tuning.ts`, never inline literals."
    - The code: the live values are the defaults in `animationDebugStore.ts:165-169`. The eight exported `CARD_*` constants in `cardAnimTuning.ts` and `ROLL_DURATION_MS` in `RollingLabel.tsx:85` have no reader. `cardAnimTuning.ts:10` calls its constants mirrors to keep in sync by hand. Three comments are wrong: the stagger "50→90" where the value is 60; "feeds these straight to Motion's `ease`" where the cards are CSS keyframes; and `RollingLabel.tsx:82-83`, which says its constant is the store's source of truth where the store holds its own literal.
    - Keeping it: two copies of each value, one of them dead. Changing it: the store's defaults import the constants, so the `*Tuning.ts` file is the source and the rule holds; no value changes.
    - Recommendation: the store imports the constants.
+   - **Answered 2026-12-08:** go with the recommendation. The store's card and roll defaults import the constants (`2889238`); its 21 defaults were compared before and after by script and are identical. Two things the recommendation did not spell out, done the plain way: `ROLL_DURATION_MS` moved to `rollTuning.ts`, since `RollingLabel.tsx` imports the store and the store importing it back would be a circle; and the two ease constants are names ("easeOut"), as the store holds them, where they were unread tuples of the same curve.
 5. **Variants, props and two files nothing uses: remove or keep.** The sizing audit has its own dead-variant scan (`scripts/audit-controls.mjs:144`) and logged `TagChip`'s callerless `isBase` for me (`docs/audits/SIZING_AUDIT.md:276`), so these are that audit's findings and none was removed.
    - Records say their callers were removed on purpose; I recommend removing these four: `ActionButton`'s `"inverted"` variant (`ResultsHeader.tsx:382`: "was variant=\"inverted\""); `ScrollFadeArea`'s `disableWrapperPointerEvents` (`RecommendationsBody.tsx:887`: "was removed"); `TitleWithSubtitle.tsx` (no importer since 42c06e9, "drop header title"); `CheckIcon` (its last uses went in 31e434c).
    - Records are silent; I recommend keeping these as parameters: `ActionButton`'s `shadow`, `IconButton`'s `shadow="elev-1"`, `RollingLabel`'s `className`, `ScrollFadeArea`'s `arrowVerticalOffsetPx`, `TagCountBadge`'s `bordered` and `shadow`, `TagScrollArea`'s `fadeSize`.
    - `FilterControls`' `layout="inline"` and `className` lost their one caller in 88ce644 (the empty-state box); its comments keep the revert points "in case label-beside is ever wanted back". Keep or remove is mine; no recommendation beyond: it is about 40 lines.
    - Kept by their own comments, not in question: `AnimationDebugPanel.tsx`, `ArrowUpHalfIcon`, `getFilmCatalog`, `tokens.ts`.
+   - **Answered 2026-12-08:** go with the recommendation, and for the `FilterControls` bullet (5b on the page of my calls) remove. Removed: `ActionButton`'s `"inverted"`, `ScrollFadeArea`'s `disableWrapperPointerEvents`, `TitleWithSubtitle.tsx`, `CheckIcon`, and `FilterControls`' `layout="inline"` and `className` (`c55005a`). Git holds all of it at that commit's parent, `2889238`; the inline layout whole, with its revert point, also at `88ce644` (`git show 88ce644:src/components/konomi/FilterControls.tsx`). The six parameters stay. The built CSS lost the ten class blocks only the removed code carried and gained none; the inventory is 56 parts.
 6. **R7, tag consolidation, looks finished.** `DATA_SOURCING.md`'s checkpoint of 2026-07-24 says steps ①–④ are done with 0 loose and 0 on hold, Crime & Justice is done (§9), and step ⑤ shipped; `tag-rules/master.json` holds 1,123 canonicals and 0 unassigned. Recommendation: move R7 to Done with that day.
+   - **Answered 2026-12-08:** go with the recommendation. R7 is in Done with 2026-07-24 (`71490ca`).
 7. **Eight tokens nothing reads.** `--weight-bold`, `--weight-black`, `--tracking-md`, `--tracking-2xl`, `--space-huge`, `--space-page`, `--z-sticky`, `--radius-none` (`src/app/globals.css:56-146`; 0 uses of each as `var(...)`, none set from JS). Keeping them: the scales stay whole. Removing them: 8 lines and their mirrors in `tokens.ts`. Recommendation: leave them until R26 gives the tokens one source, then drop what nothing reads.
+   - **Answered 2026-12-08:** go with the recommendation: nothing is removed. The eight tokens wait for R26, and that item says so.
 8. **Four places this project differs from the kit on purpose, to be written down as such.** The kit's rule (lessons §2, 6a) asks that a difference kept on purpose is recorded.
    - F60: the header's ladder is in viewport breakpoints, not a container query (the design doc has the reason: `container-type` traps the Filter popover).
    - F76: the default theme loads three faces (Anton, Zen Kaku Gothic New, IBM Plex Mono), self-hosted through `next/font` (`src/app/layout.tsx:3`).
    - F18: three one-offs, each commented where it stands: the 8px scroll glyph (`ScrollFadeArea.tsx:791`), the theme swatch's inline gradient (`ThemeSwitcher.tsx:94`), the masthead's shadow morph (`Masthead.tsx:224`).
    - F5: the sizing audit's artifact view may lag its file; the file wins (kit D9).
    - Recommendation: yes; they go in `DESIGN_SYSTEM.md` as a short section, "Where this differs from the kit" (`CLAUDE.md` is at 87% of its number).
+   - **Answered 2026-12-08:** go with the recommendation. `DESIGN_SYSTEM.md` ▸ "Where this differs from the kit" (`339f610`); the doc is 22,239 of 24,000 bytes.
 9. **konomi's card in idea-pad says anime only.** `~/Projects/idea-pad/ideas/konomi.md`: `value: Anime tag remixer: ...`; the product has had `/film` since 2026-07-23. Its `repo` and `stage: live` are true. A fix there is a session in that repo (kit process W13). Recommendation: "Tag remixer for anime and film: ...", as `README.md` has it.
+   - **Answered 2026-12-08:** go with the recommendation. Handed over: the card is idea-pad's, and that repo's session makes the change (kit process W13). Nothing was written there from here.
 
 ## The five rules written as prose
 
@@ -191,3 +200,55 @@ Five, each in `docs/LEARNINGS.md` under 2026-12-08 with its Promoted line.
 
 - `project-shape.py`: `DUE  5 lessons in the log wait to go to the kit`. They are the five above; the kit's session carries them.
 - `upkeep.py`: a lessons check-in stays due for the same five.
+
+## My answers, done (2026-12-08, the afternoon)
+
+I answered every call "go with the recommendation" (`~/Projects/claude-kit/docs/runs/2026-12-08-r30/answers.md`). Each call above has its line; this is the whole of it. Depth: standard. The session did the work; one checker read the reshaped `AGENTS.md` blind (about 79,000 tokens, 13 tool calls, not rerun).
+
+| call | standing | commit |
+|---|---|---|
+| 1 the index of `AGENTS.md` | done | `c494b4d` |
+| 2 fractional borders | done | `9e967e8` |
+| 3 the shimmer rule's example | done | `26eed6d` |
+| 4 the timing constants | done | `2889238` |
+| 5 and 5b unused variant, props, files | done | `c55005a` |
+| 6 R7 to Done | done | `71490ca` |
+| 7 eight unread tokens | waiting for R26 | none |
+| 8 differences from the kit | done | `339f610` |
+| 9 konomi's card in idea-pad | handed over to idea-pad's session | none |
+
+**What I should look at.** Nothing here should move a pixel, so there is no trial commit. If I want to look:
+
+- The Filter popover on `/anime`, at a phone width and a wide one: `FilterControls` lost its unused second layout.
+- A tap on the collapsed Tag Density or Tag Sort control: the roll, whose duration now comes from `rollTuning.ts`.
+- The head of `AGENTS.md`: the five lines of the index.
+
+**New for me.**
+
+1. **KN1's headline is narrower than its block.** The block says "before writing any code"; the headline I said yes to says "before writing Next.js code", as `CLAUDE.md` ▸ "Next.js" already reads it. Keeping it: the rule is handed when Next.js code is written. Changing it: "before writing any code in this repo", and the moment "when code is written". Recommendation: keep.
+2. **KN3's headline does not name the block's "Always" list** (reduced motion, `setTimeout` on a named constant, `*Tuning.ts`, `transform` and `opacity`, the device). The bullet's body names them now, and a question about `animationend` finds KN3 third, after the kit's own F47 and F17. Recommendation: leave it; a sixth bullet for the list is the alternative.
+3. **The sizing audit's dead-variant scan counts a comment as a use.** `docs/audits/sizing-inventory.json` has `"inverted": 1`; the one hit is the comment "was variant=\"inverted\"" in `ResultsHeader.tsx`. The baseline is regenerated only by its script, with the app running, so the row stands until then. Recommendation: at the next sizing change, the scan skips comment lines and the baseline is regenerated.
+4. **The kit's note on B46 says konomi's rule has no id.** It is KN5 since `c494b4d`. The kit's session changes its own line.
+
+**What stands behind it.**
+
+- **Checked by number.**
+  - The gate, exit 0 before each of the eight commits; 51 tests.
+  - Call 1: 7,541 of 7,541 bytes of the blocks, by script against `339f610`; `rules.py check` ok with 14 files in the shape; konomi's rules read 5, each with an id (before: 21 list items, none with an id).
+  - Call 4: 21 of 21 defaults identical, by script.
+  - Calls 3 and 5: the built CSS before and after, block by block: 12 class blocks gone (ten that only the removed code carried, the two dead rules), none new.
+  - The app, headless on `/anime`: `smoke` (5 cards, no page errors), `lockflow`, and the Filter popover at 1400 and 360 px (both labels, no errors; at 360 a tap rolled the collapsed control to its next value). The dev server was this session's and was stopped by its port; the port read free.
+- **Not read back.**
+  - `/film` was not driven, as before. The preview Vercel builds for this push was not opened.
+  - `scripts/audit-controls.mjs` was not run; its variant list lost "inverted" and it parses.
+  - The four origin days in the index come from `git log -S` on each block's marker; the checker had no history to read them against.
+  - `DESIGN_SYSTEM/mixer-bar.md` still names the block `whole-pixel-geometry`, which left before this pass; the history stands word for word.
+- **Only my eye or device can judge.** Whether anything moved. The suspects, one revert each: `c55005a`, `26eed6d`, `2889238`.
+
+**Lessons.** Two in `docs/LEARNINGS.md` under this afternoon's heading; one is marked `kit: pending` (a rules home of long blocks is read through its index's heading).
+
+**What is left for the two tools.** Both say the repo has the kit's shape, and three things are due, carried to the next session:
+
+- `upkeep.py`: a tidy, because R4 and R7 reached Done on the roadmap. Both moved on my answers, not on new work; what a tidy would read is this afternoon's eight commits.
+- `upkeep.py`: a lessons check-in, for the same two rows and the one entry since the audit.
+- `project-shape.py`: one lesson waits to go to the kit; the kit's session carries it.
