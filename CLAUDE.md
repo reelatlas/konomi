@@ -106,7 +106,7 @@ Read `DATA_SOURCING.md` before touching how data is pulled, stored, or promoted:
 - anything involving AniList or TMDB API capabilities
 
 Its "How to read this doc" says what each section settles, which ideas were
-already tried and measured, and where to resume the tag consolidation.
+already tried and measured, and which checkpoint is the current one.
 
 ### Data viz / charts (d3)
 

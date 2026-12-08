@@ -31,12 +31,14 @@ Data scripts (need `SUPABASE_SECRET_KEY` / `TMDB_ACCESS_TOKEN` in `.env.local`):
 ## Gates
 
 ```bash
-npx tsc --noEmit && npm run lint && npm test && npm run build
+npx tsc --noEmit && npm run lint && npm test && npm run build && node scripts/kit-shape.mjs
 ```
 
-The same gates run in `.github/workflows/ci.yml`, started by hand only
+The gate is the `gate:` line of the Profile in `CLAUDE.md`; this is a copy.
+Its first four steps run in `.github/workflows/ci.yml`, started by hand only
 (see the policy note below). Unit tests cover the pure modules in
-`src/lib/konomi` (reducer, scoring, tag pool, domains, wire format); the
+`src/lib/konomi` (reducer, scoring, tag pool, domains, wire format) and the
+film adapter's row mapping in `src/lib/supabase`; the
 browser-level check is the smoke driver in `.claude/skills/run-konomi`.
 
 ## Structure
@@ -69,8 +71,9 @@ would expect are off on purpose, and each has a stated trigger:
   workflow is dispatch-only. The account's shared 2,000 Actions minutes do
   not stretch to a job per push at ~40 commits an active day, and the local
   run is the same check. Trigger: a second contributor.
-- **No branch protection / PR flow.** Work lands on `main` after the local
-  gates. Trigger: a second contributor.
+- **No branch protection / PR flow.** Work lands after the local gates: on
+  `wip-2026-10` until I merge it (`docs/PLAN.md` R1), then on `main`.
+  Trigger: a second contributor.
 - **No error reporting service.** Failures surface as the tokened error
   boundary and `console.error`. Trigger: real traffic.
 - **Client-side scoring on the anime side.** Simple and synchronous, and

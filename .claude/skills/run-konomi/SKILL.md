@@ -119,8 +119,7 @@ lsof -ti:3000 -sTCP:LISTEN | xargs -r kill
 
 ## Test
 
-No test suite. Verification here = typecheck + build + driving the app:
-
-```bash
-npx tsc --noEmit && npm run build
-```
+Unit tests are vitest: `npm test` (the pure modules in `src/lib/konomi`, the film
+adapter's row mapping). The whole gate is the `gate:` line of the Profile in
+`CLAUDE.md`; it is not copied here. Driving the app with this skill is the
+browser-level check on top of the gate.

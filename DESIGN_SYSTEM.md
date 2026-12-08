@@ -57,7 +57,7 @@ History: `DESIGN_SYSTEM/hover-subtext.md`; the collapsed controls' hint in `mixe
 - **A hover hint uses `aria-label`, never `title`, and sits out of flow, shown by opacity.** Why: `title` draws the browser's tooltip, and an in-flow hint shifts layout. Where: `ThemeSwitcher.tsx`, `LevelSelector.tsx`, `MatchSelector.tsx`. History: "`ThemeSwitcher`'s hover subtext".
 - **Hover and blur handlers run only where `useSupportsHover` says so; on touch a hint is set by the control's own handlers and closed by an outside pointerdown or a document click that checks `composedPath()`.** Why: iOS blurs a focused button on its own, and a swapped SVG leaves `e.target` detached. Where: `ResultCard.tsx`, `MatchSelector.tsx`, `LevelSelector.tsx`. History: "`ResultCard`'s lock/swap icon hints"; "A third, opposite-direction hint bug" (`mixer-bar.md`).
 - **A control whose hint says why it is off uses `aria-disabled` and `visuallyDisabled`, not native `disabled`.** Why: native disabled can drop hover events. Where: `IconButton.tsx`. History: "The icon buttons themselves".
-- **A collapsed control gates each tap with `rollBusyRef` for `ROLL_DURATION_MS`, and `RollingLabel` is sized by `sizeToWidestOf`.** Why: an interrupted roll desynced WebKit hit-testing; a resizing box flashed. Where: `RollingLabel.tsx`. History: "The three collapsed single-button controls" (`mixer-bar.md`).
+- **A collapsed control gates each tap with `rollBusyRef` for the roll's duration, read live from the store, and `RollingLabel` is sized by `sizeToWidestOf`.** Why: an interrupted roll desynced WebKit hit-testing; a resizing box flashed. Where: `RollingLabel.tsx`, `animationDebugStore.ts`. History: "The three collapsed single-button controls" (`mixer-bar.md`).
 
 ## Tag pool and search
 

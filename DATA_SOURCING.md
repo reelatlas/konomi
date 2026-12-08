@@ -23,6 +23,13 @@ Everything in §10 is still open.
 Moved word for word from `CLAUDE.md` on 2026-12-08 (claude-kit R30), where it stood under "Data sourcing /
 APIs / the shared catalog"; "it" is this doc.
 
+Read on 2026-12-08 against this doc's own later sections: the status above and the last two sentences
+below are of 2026-07-21 and have been overtaken. Consolidation steps ①–④ are done ("RESUME HERE — SESSION
+CHECKPOINT (2026-07-24 · RETHINK ✅ + NAMES ✅ — structure FINAL)"), Crime & Justice is done (§9), and
+step ⑤, the promote, shipped and was verified on 2026-07-24 ("STEP ⑤ IMPLEMENTATION — SHIPPED &
+VERIFIED"). That checkpoint of 2026-07-24 is the newest and the place to resume from; the three older
+"RESUME HERE" headings are history. What is next for the data is on the roadmap (`docs/PLAN.md`: R2, R7, R8).
+
 It records **measured** API facts (what can and can't be ranked, hard limits),
 the raw → adapter → shared-catalog split and why, the film corpus definition,
 and a **rejected-alternatives** section — check that before re-proposing an idea
