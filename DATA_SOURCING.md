@@ -28,7 +28,7 @@ below are of 2026-07-21 and have been overtaken. Consolidation steps ①–④ a
 CHECKPOINT (2026-07-24 · RETHINK ✅ + NAMES ✅ — structure FINAL)"), Crime & Justice is done (§9), and
 step ⑤, the promote, shipped and was verified on 2026-07-24 ("STEP ⑤ IMPLEMENTATION — SHIPPED &
 VERIFIED"). That checkpoint of 2026-07-24 is the newest and the place to resume from; the three older
-"RESUME HERE" headings are history. What is next for the data is on the roadmap (`docs/PLAN.md`: R2, R7, R8).
+"RESUME HERE" headings are history. What is next for the data is on the roadmap (`docs/PLAN.md`: R2, R8; R7, the consolidation, is in its Done).
 
 It records **measured** API facts (what can and can't be ranked, hard limits),
 the raw → adapter → shared-catalog split and why, the film corpus definition,

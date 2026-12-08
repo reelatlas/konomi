@@ -22,7 +22,6 @@ Ready to start, in order.
 - **R3 Token calls**: dark button text and Android zoom are two token calls of mine still open. Done when: I have made both and the tokens and `DESIGN_SYSTEM.md` say them.
 - **R5 The shared gate items**: a named `check` script, a format check in the gate, pinned CI runners, a migrations runbook section (decided 2026-10-28, for konomi and mangamapper both). Done when: `npm run check` runs the gate with a format check, the workflow's runners are pinned, and the runbook section exists.
 - **R6 d3 packages and bisect branches**: whether the d3 packages and the six `bisect/*` branches stay is my call. Done when: I have decided and each is kept or removed.
-- **R7 Tag consolidation**: section by section, Crime the big open one (`DATA_SOURCING.md` §9, "Current state & how to resume"). Done when: §9's pruning covers every section. Read 2026-12-08: the data doc's own later sections say this is finished (its checkpoint of 2026-07-24: steps ①–④ done, 0 loose, 0 on hold; Crime & Justice done; step ⑤ shipped). Whether it moves to Done is my call (the record of 2026-12-08, my call 6).
 
 ## Later
 
@@ -59,4 +58,5 @@ Newest first, one line each.
 - 2026-10-28 **R17 The catalog packed on the wire**: the film page went from 17.6 to 8.6 MB.
 - 2026-10-28 **R18 Error boundaries**: route and root boundaries and the loading state, on the tokens.
 - 2026-10-28 **R19 Unit tests and dispatch-only CI**: vitest over the pure modules in `src/lib/konomi`; the Actions workflow runs by hand only.
+- 2026-07-24 **R7 Tag consolidation**: every section pruned, Crime & Justice last (`DATA_SOURCING.md` §9); that doc's checkpoint of 2026-07-24 has steps ①–④ done with 0 loose and 0 on hold, and step ⑤, the promote, shipped. `tag-rules/master.json` holds 1,123 canonicals and 0 unassigned. Moved here on 2026-12-08, with that day as its date (my answer to call 6 of `docs/proposals/2026-12-08-r30-level-with-kit.md`).
 - 2026-07-23 **R20 The film side live**: `/film` on TMDB data beside `/anime`, sharing one component tree through `src/lib/konomi/domain.ts`.
