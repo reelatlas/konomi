@@ -53,6 +53,12 @@ is byte for byte those lines; line 1, the title, is the new doc's line 1. It pri
      - `KN2` Stroked icons that shimmer in WebKit while their container animates are fixed by promoting the whole moving row to its own layer, only while it animates; whole-pixel geometry is hygiene, not the cure. (block `webkit-icon-shimmer`; applies when icons sit in a container whose layout animates, or a size is authored)
      - `KN3` An animation takes the cheapest of the five rungs that fits, and the choice between Motion and the standard alternative is said before it is built. (block `animation-and-dataviz-stack`; applies when an animation is written or changed)
      - `KN4` In a chart d3 does the math, React renders the DOM and Motion animates it; `d3-selection`, `d3-transition` and the `d3` monolith are never used. (the same block ▸ "Data viz (d3)"; applies when a visualization is built)
+   - Added 2026-12-08, after the pass: kit backend B46 came home to this repo (my ruling on the kit's
+     one-project principles: keep 83, move 6). It was already said in `DATA_SOURCING.md` ▸ "Snapshot semantics"
+     and at the head of `scripts/import-tmdb.ts`, so nothing new was written; the section now says where it
+     came from. `AGENTS.md` is this repo's rules home and does not hold it, so the kit's tool does not list it
+     here. A fifth line of the index would point at it, in the kit's own words:
+     - `KN5` A source that re-ranks is named a "PINNED SNAPSHOT", moved forward only by decision. (`DATA_SOURCING.md` ▸ "Snapshot semantics"; worked example `scripts/import-tmdb.ts`; applies when a source can return a different set or order on each pull)
    - Keeping it as is: the blocks stand, found by name only in the raw file (the copy a session loads has the
      block markers stripped). Changing it: each block is found by id and by its moment.
    - Recommendation: say yes or reword the four; the reshape then runs as a piece of its own.
