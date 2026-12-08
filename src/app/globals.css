@@ -922,49 +922,20 @@
   }
 }
 
-/* MixerBar controls row is promoted to its own compositor layer WHILE THE PANEL
-   ANIMATES. THE fix for the Safari/WebKit resize shimmer: as the panel animates
-   (real height/margin-top) WebKit re-rasterizes descendant thin SVG strokes and
-   snaps them to the device-pixel grid every frame — the controls stroked icons
-   (Tag Pool, Clear, Random, MIN MATCH >=/tag, check) hopped +/-1px while filled
-   shapes (Recommend play) and text rode along cleanly. Caching the WHOLE row as
-   one composited layer means it is TRANSLATED, not re-rasterized, so the strokes
-   never re-snap. Confirmed on-device. Promoting individual icons instead desyncs
-   them (each becomes its own layer that snaps) — it has to be the whole row as
-   one unit. The whole-pixel geometry (AGENTS.md) pairs with this as resting-state
-   hygiene.
-
-   SCOPED to the .is-animating class (toggled by MixerBar for the open/close/snap
-   /drag animation only), NOT permanent. A permanent standalone layer here made
-   the ENTIRE bar rattle during a plain window resize — the compositor repositions
-   a stand-alone layer a frame out of step with the main-thread relayout of the
-   rest of the bar, on both engines, in every mode (browse or edit, small panel or
-   large). The shimmer only ever happens while the panel is animating, so the layer
-   is only needed then; at rest and during a window resize the row is a normal
-   in-flow element again, with nothing to rattle.
-
-   ENGAGE PRESS/EXPAND (same .is-animating window): a subtle scale, eased in and
-   out (90ms easeOut), that camouflages the one-time promote/demote AA re-raster
-   blip with a deliberate, on-brand "engaged" motion — the eye tracks the
-   intentional change and the ~1px blip disappears under it. The row PRESSES IN
-   (scale 0.97) by default; when the panel is GROWING (open, or a 50%/100% snap-up
-   — MixerBar adds .is-expanding) it inverts to a slight EXPAND (1.03) so the
-   controls read as growing WITH the panel. (Was 0.99/1.01 — bumped to 0.97/1.03
-   so the squeeze/expand reads as distinct on small screens, where the smaller
-   travel was too subtle.) Manual drag and the shrink/close/
-   down-arrow keep the press. Scale is safe here because the row is ALREADY one
-   promoted raster, so scale() scales that cached bitmap on the compositor (a
-   little softness that reads AS the press) — it does NOT re-rasterize the strokes
-   per frame, so no shimmer returns. The base transition below covers both the
-   eased press-in (on .is-animating add) and the eased settle-back (on remove). */
+/* MixerBar's controls row. Until 2026-12-08 two more rules stood here,
+   `.mixbar-controls-row.is-animating` (scale(0.97) translateZ(0)) and
+   `.mixbar-controls-row.is-animating.is-expanding` (scale(1.03) translateZ(0)):
+   the row promoted to its own compositor layer only WHILE the edit panel
+   animated (the fix for the Safari/WebKit stroke shimmer), with a press/expand
+   that hid the promote/demote blip. 31e434c deleted the edit panel, nothing has
+   set either class since, and the two rules were removed as dead. The rule
+   itself stands in AGENTS.md (`webkit-icon-shimmer`); the account, and the long
+   comment that stood here, are in DESIGN_SYSTEM/mixer-bar.md and in git
+   (`git show c55005a:src/app/globals.css`). The transition below is what is
+   left of it: with no transform ever set on the row it does nothing, and it
+   stays until the row's class is read again (docs/PLAN.md R27). */
 .mixbar-controls-row {
   transition: transform 90ms ease-out;
-}
-.mixbar-controls-row.is-animating {
-  transform: scale(0.97) translateZ(0);
-}
-.mixbar-controls-row.is-animating.is-expanding {
-  transform: scale(1.03) translateZ(0);
 }
 
 /* MixerBar resize grip — the 3x3 dot handle (GripIcon). A simple two-state

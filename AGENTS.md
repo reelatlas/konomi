@@ -33,9 +33,9 @@ layout changes (e.g. a plain window resize): the compositor repositions the
 stand-alone layer a frame out of step with the main-thread relayout of the rest
 of the bar, on both engines, in every mode. The shimmer only happens while the
 row is being moved by the animation, so toggle the promotion class on only for
-the open/close/snap/drag animation (MixerBar's `.is-animating` on
-`.mixbar-controls-row`) and off at rest, where a normal in-flow element can't
-rattle.
+the open/close/snap/drag animation (as MixerBar's edit panel did with
+`.is-animating` until that panel was deleted; `DESIGN_SYSTEM/mixer-bar.md`) and
+off at rest, where a normal in-flow element can't rattle.
 
 ## Supporting hygiene (NOT the shimmer cure — do not treat as load-bearing)
 Whole-pixel geometry keeps icons sharp and centered **at rest**; it is good
@@ -60,7 +60,7 @@ math, transform interpolation between whole endpoints, shadows, hairline/`.5px`
 symmetric borders, letter-spacing. Per-frame device-pixel snapping of animated
 values is NOT recommended — it causes visible stepping and the layer-promotion
 fix makes it unnecessary. Snapping the *settled* geometry to the device grid was
-also tried for the promote/demote boundary shift (below) and did NOT fix it — the
+also tried for the promote/demote boundary shift and did NOT fix it — the
 boundary artifact is an anti-aliasing/re-rasterization mode change at layer
 create/destroy, not a fractional-position problem, so geometry snapping can't
 touch it. Reverted; don't re-add it as a shimmer/boundary fix.
