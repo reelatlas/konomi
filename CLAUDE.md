@@ -36,14 +36,15 @@ straitjacket — good hygiene and best practice, applied with judgment (see
 
 ### UI / components / layout / tokens
 
-Read `DESIGN_SYSTEM.md` when:
+Read `DESIGN_SYSTEM.md` (the rules and their reasons; short, read it whole) when:
 - creating or changing visual UI
 - choosing spacing, typography, colors, or button sizes
-- understanding why an existing component behaves a certain way
 
-Search it for the specific component or area — do not read the whole file unless
-auditing. Token sources of truth are `src/lib/konomi/tokens.ts`, `themes.ts`, and
-`src/app/globals.css`.
+To understand why an existing component behaves a certain way, search its
+history in `DESIGN_SYSTEM/<area>.md` (the doc's "Where each section went" maps
+areas to parts) — do not read a part whole unless auditing. Token sources of
+truth are `src/lib/konomi/tokens.ts`, `themes.ts`, and `src/app/globals.css`;
+the parts and the tokens by role are in `docs/DESIGN-INVENTORY.md` (generated).
 
 ### Asset / icon creation
 
@@ -91,7 +92,7 @@ rAF, layout animation, drag/resize motion):
    shimmer in Safari, the fix is to promote the **whole moving row** to its own
    compositor layer (`transform: translateZ(0)`), NOT per-frame pixel snapping
    and NOT promoting individual icons. See `AGENTS.md` `webkit-icon-shimmer`.
-5. For project-specific animation history and lessons, search `DESIGN_SYSTEM.md`
+5. For project-specific animation history and lessons, search `DESIGN_SYSTEM/`
    (MixerBar, RollingLabel, Masthead, card enter/exit, etc.)
 
 Do not hand-roll animation patterns Motion already covers without checking the
@@ -104,25 +105,8 @@ Read `DATA_SOURCING.md` before touching how data is pulled, stored, or promoted:
 - adding a tag category, changing a tag floor, or weighting tags
 - anything involving AniList or TMDB API capabilities
 
-It records **measured** API facts (what can and can't be ranked, hard limits),
-the raw → adapter → shared-catalog split and why, the film corpus definition,
-and a **rejected-alternatives** section — check that before re-proposing an idea
-(`cult` as a vote window, exclusive seed buckets, a payload GIN index) that was
-already tried and measured. It also carries the empirical tag distributions:
-use **floors, not means** (a mean said Producer was dead; it isn't), and note
-that no keyword covers even 13% of the corpus, so any rarity/heat scale must be
-per-section, never a global percentage.
-
-The **film tag pool IA** (11 sections, three section shapes, Franchise ≥3) and
-the **Reception rating methodology** (Bayesian shrink m=1000 + percentile-within-
-decade + impact path + recency guard from `fetched_at`) are settled in §7–8 —
-read them before building any film promote/adapter logic or changing a reception
-threshold. **Tag consolidation is in progress in §9** — the 123-canonical alias
-ledger, cross-section moves, the split-for-precision Theme subsections, and the
-locked process rules (consolidate-before-floor, dedup-union-not-sum,
-rules-not-edits). §9's "Current state & how to resume" is the pickup point for
-continuing the section-by-section pruning (Crime is the big open one). Remaining
-open decisions are in §10.
+Its "How to read this doc" says what each section settles, which ideas were
+already tried and measured, and where to resume the tag consolidation.
 
 ### Data viz / charts (d3)
 
@@ -131,7 +115,7 @@ Before building any visualization (bubble cluster, treemap, heatmap, etc.):
   ladder — live in `AGENTS.md` (`animation-and-dataviz-stack`). The structural
   split is locked; never reach for `d3-selection`/`d3-transition`/the `d3` monolith.
 - Precedent, token integration, and the running log of chart decisions live in
-  `DESIGN_SYSTEM.md` ("Data viz (d3) — architecture & patterns"). The specifics
+  `DESIGN_SYSTEM/motion-and-dataviz.md` ("Data viz (d3) — architecture & patterns"). The specifics
   there (`scaleSqrt`, token palettes, one-coordinate-one-owner) are **starting
   defaults** — validate and correct them when the first chart actually ships.
 
@@ -162,6 +146,13 @@ notices. See `AGENTS.md` `nextjs-agent-rules`.
 - Do NOT read, scan, or reference `_sandbox/` unless I explicitly ask.
 - When I DO ask, experiments MAY import from the real app (`src/...`, tokens, components) — that's intended, so ideas use real Konomi code.
 - `_sandbox/` code is never graduated into `src/` or referenced by real app code unless I explicitly confirm the idea. It may freely reuse the app's tokens/styles/formats/guidance or explore freely.
+## Pick up here
+
+2026-12-08 · sean-m1. On `wip-2026-10`; its merge to `main` is mine (R1). The pass that brings this repo
+level with the kit (claude-kit R30) is in work: its record, with my calls, is
+`docs/proposals/2026-12-08-r30-level-with-kit.md`. Done so far: the design doc is rules and reasons,
+its history in `DESIGN_SYSTEM/`. Next in the pass: the tidy's fixes, the lessons check-in, the record.
+
 ## Profile (read by the global skills)
 
 Global skills come from the kit (`~/Projects/claude-kit`,
@@ -180,16 +171,17 @@ graduations: SANDBOX_GRADUATIONS.md
 practices: docs-and-hygiene, testing-gates-and-shipping, frontend-and-design-system, backend-and-data
 homes:
   design: DESIGN_SYSTEM.md
-  learnings: docs/LEARNINGS.md (the dated log, from 2026-12-05; component lessons stay in DESIGN_SYSTEM.md, as its table says)
+  learnings: docs/LEARNINGS.md (the dated log, from 2026-12-05; a component's history stays in DESIGN_SYSTEM/, as its table says)
   plan: docs/PLAN.md
-  state: CLAUDE.md "Pick up here" (created by the first save)
+  state: CLAUDE.md "Pick up here"
   research: docs/proposals/
   rules: AGENTS.md (hard rules, each a named block)
+parts: src/components/konomi/*.tsx; src/app/**/*.tsx
 tokens: src/lib/konomi/tokens.ts, src/lib/konomi/themes.ts, src/app/globals.css
 authorities:
   animation: Motion MCP (motion/react, never framer-motion)
   dataviz: AGENTS.md's locked d3 stack (scales and layout only; React owns the DOM)
   ux: the figma-* skills
-platform-notes: DESIGN_SYSTEM.md's WebKit/Safari motion lore; judge motion on the iPhone before graduation
+platform-notes: the WebKit/Safari motion lore in DESIGN_SYSTEM/ (mixer-bar-motion.md, result-card.md); judge motion on the iPhone before graduation
 run: run-konomi
 ```

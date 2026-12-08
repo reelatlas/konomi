@@ -56,8 +56,8 @@ interface MixerBarProps {
 // TagPoolOverlay (a floating card under the persistent results header)
 // where NONE of that machinery is needed — an overlay pushes no layout —
 // so it was deleted here rather than left dormant. The full case history
-// lives in DESIGN_SYSTEM.md (MixerBar sections, Rounds 1-6, and "Search
-// v2 — global relocation"); git history has the code.
+// lives in DESIGN_SYSTEM/mixer-bar.md and mixer-bar-motion.md (Rounds 1-6), and
+// "Search v2 — global relocation" in DESIGN_SYSTEM/tag-pool.md; git history has the code.
 //
 // What deliberately REMAINS from that era, still load-bearing for the
 // browse-mode bar:
@@ -334,7 +334,7 @@ export function MixerBar({
                   click/arrow-tap scrolls one slot at a time. */}
               {/* -mb-[3px]/-mr-[3px] cancel the pb-[3px]/pr-[3px] on the
                   scrollable content below — the established pad-then-
-                  cancel shadow-clipping fix (see DESIGN_SYSTEM.md):
+                  cancel shadow-clipping fix (see DESIGN_SYSTEM/recommendations.md):
                   ScrollFadeArea's viewport is overflow-x-auto/
                   overflow-y-hidden, which otherwise clips a filled
                   TagSlot's own shadow-[var(--elev-2-selected)] (a flat
@@ -446,7 +446,7 @@ export function MixerBar({
                   the VISUAL gap read smaller on Random's side. The extra
                   3px gives the shadow exactly the room it bleeds into
                   ("match the rendered distance, not just the token" —
-                  DESIGN_SYSTEM.md). */}
+                  DESIGN_SYSTEM/foundations.md). */}
               <div className="hidden @min-[862px]:block ml-[3px] w-[length:var(--border-base)] h-[32px] bg-[var(--ink)]" />
               <RecommendButton filledCount={filledCount} onRecommend={onRecommend} error={error} poolPending={poolPending} />
             </div>

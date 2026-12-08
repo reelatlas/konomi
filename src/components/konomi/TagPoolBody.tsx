@@ -224,7 +224,7 @@ function CappedChipRow({
 // MixerBar.tsx's own top comment).
 //
 // Section navigation is a horizontal tab strip (SectionTabStrip), not
-// collapsible sections — see DESIGN_SYSTEM.md for why that replaced the
+// collapsible sections — see DESIGN_SYSTEM/tag-pool.md for why that replaced the
 // old sticky-header/mask machinery entirely rather than keeping it around
 // in reduced form.
 export function TagPoolBody({
@@ -403,7 +403,7 @@ export function TagPoolBody({
           comment). surfaceColor="var(--surface)": this now sits inside
           MixerBar's bottom-anchored bar, which is a --surface card, not
           directly on the page background the way it was as its own tab —
-          see DESIGN_SYSTEM.md's "Super-mixer edit mode" section.
+          see DESIGN_SYSTEM/mixer-bar.md, "Browse mode and edit mode are one bar".
           role=tabpanel/aria-labelledby/tabIndex make this the real target
           of the tab strip's aria-controls above. */}
       <div

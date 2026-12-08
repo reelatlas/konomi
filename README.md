@@ -56,7 +56,7 @@ browser-level check is the smoke driver in `.claude/skills/run-konomi`.
   decisions still open.
 
 Docs: `CLAUDE.md` is the router; `AGENTS.md` the hard rules;
-`DESIGN_SYSTEM.md` the visual system and its history; `DATA_SOURCING.md`
+`DESIGN_SYSTEM.md` the visual system's rules, its history in `DESIGN_SYSTEM/`; `DATA_SOURCING.md`
 the data model and measured API facts; `SANDBOX_GRADUATIONS.md` the
 register of experiments that shipped or were reverted.
 

@@ -144,7 +144,7 @@ export default function RootLayout({
       <body className="h-full">
         {/* reducedMotion="user": every motion.* component in this app
             (ResultCard.tsx/RollingLabel.tsx, MixerBar.tsx once migrated —
-            see DESIGN_SYSTEM.md) now defers to this ONE app-wide switch
+            see DESIGN_SYSTEM/mixer-bar-motion.md) now defers to this ONE app-wide switch
             instead of each component running its own
             matchMedia("(prefers-reduced-motion: reduce)") check. "user"
             (not "always") tracks the OS/browser's live prefers-reduced-motion

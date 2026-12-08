@@ -136,7 +136,7 @@ function drawNextEmptyStateIndex(): number {
 // established for usePoolPanelHeight/useDefaultPoolPanelHeight: a
 // useSyncExternalStore-backed value, not useState+useEffect (rejected by
 // this project's own react-hooks/set-state-in-effect lint rule for the
-// extra cascading render it causes on every mount — see DESIGN_SYSTEM.md's
+// extra cascading render it causes on every mount — see DESIGN_SYSTEM/mixer-bar.md's
 // own writeup of that exact tradeoff). getServerSnapshot below returns a
 // fixed 0 — identical on every SSR pass and the client's own first
 // (hydration) render, so there's nothing left to mismatch, and no bag
@@ -602,7 +602,7 @@ export function RecommendationsBody({
         // border-dashed clips its left/right edges on iOS WebKit (all iOS
         // browsers) — cosmetic, empty-state only. Accepted. Do not "fix"
         // by swapping to outline-dashed (also clips) or SVG stroke
-        // (corners slide on resize). See DESIGN_SYSTEM.md.
+        // (corners slide on resize). See DESIGN_SYSTEM/foundations.md.
         // bg-[var(--slot-empty)], not --surface — matches TagSlot's own
         // empty-state background exactly, so both of the app's "zero
         // state" surfaces (an empty mixer slot, no results yet) read as

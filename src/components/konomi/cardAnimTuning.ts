@@ -15,7 +15,7 @@ export const CARD_ANIM_DISTANCE_PX = 12;
 // ResultCard.tsx feeds these straight to Motion's `ease` (motion/react),
 // which takes the same four numbers a CSS cubic-bezier() would, just as a
 // plain tuple rather than CSS function syntax. Value unchanged from the
-// pre-Motion CSS keyframes this replaced (see DESIGN_SYSTEM.md for that
+// pre-Motion CSS keyframes this replaced (see DESIGN_SYSTEM/mixer-bar.md for that
 // migration): cubic-bezier(0,0,.2,1) === [0, 0, 0.2, 1].
 export const CARD_ANIM_EASE_IN: [number, number, number, number] = [0, 0, 0.2, 1];
 export const CARD_ANIM_EASE_OUT: [number, number, number, number] = [0, 0, 0.2, 1];

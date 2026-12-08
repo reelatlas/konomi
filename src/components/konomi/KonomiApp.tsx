@@ -533,7 +533,7 @@ export function KonomiApp({ side, data }: KonomiAppProps) {
     {/* App-shell rewrite: this root is now a fixed 100svh flex column, not
         a normally-scrolling page. html/body (globals.css) stop being the
         real scroll root — nothing above or below this div needs to scroll
-        at all anymore. See DESIGN_SYSTEM.md for the full reasoning (traced
+        at all anymore. See DESIGN_SYSTEM/app-shell.md for the full reasoning (traced
         the MixerBar animation machinery back to "the page itself scrolls"
         being the root condition forcing it, and removed that condition
         instead of patching further on top of it).
@@ -574,7 +574,7 @@ export function KonomiApp({ side, data }: KonomiAppProps) {
     >
       {/* AnimationDebugPanel unmounted again (2026-07-24 timing rework
           complete — every value user-ruled and baked as the store's
-          defaults; see DESIGN_SYSTEM.md "Timing rework"). File + store left
+          defaults; see DESIGN_SYSTEM/result-card.md "Timing rework"). File + store left
           intact, same as the first tuning era: re-add the import and
           `<AnimationDebugPanel />` here to retune live. */}
 
@@ -771,7 +771,7 @@ export function KonomiApp({ side, data }: KonomiAppProps) {
             column instead of plain block flow, and its own sticky
             positioning has nothing to stick to anymore since it's no
             longer inside anything that scrolls, in either masthead state
-            (a no-op, not a bug — see DESIGN_SYSTEM.md). */}
+            (a no-op, not a bug — see DESIGN_SYSTEM/app-shell.md). */}
         <MixerBar
           slots={k.slots}
           tagInfoById={k.tagInfoById}

@@ -28,7 +28,7 @@ interface RollingLabelProps {
 // specific.
 //
 // Migrated to Motion (motion/react) from a hand-rolled CSS-keyframe +
-// setTimeout state machine — see DESIGN_SYSTEM.md for the full writeup of
+// setTimeout state machine — see DESIGN_SYSTEM/mixer-bar.md for the full writeup of
 // what was removed and why (step 1 of the planned Motion migration,
 // /Users/sean/.claude/plans/deep-meandering-comet.md). AnimatePresence's
 // own key-based mount/unmount replaces the old outgoing/rollId state pair
@@ -58,7 +58,7 @@ interface RollingLabelProps {
 // blur-driven hint must gate onBlur/onMouseEnter/onMouseLeave behind
 // supportsHover and rely on something timing-independent (e.g. an outside-
 // pointerdown listener) for touch dismissal instead — see MatchSelector.tsx/
-// LevelSelector.tsx for the reference implementation, and DESIGN_SYSTEM.md
+// LevelSelector.tsx for the reference implementation, and DESIGN_SYSTEM/mixer-bar.md
 // for the full incident writeup.
 //
 // Exported so each caller's own collapsed onClick can gate against firing a
@@ -68,7 +68,7 @@ interface RollingLabelProps {
 // own interruption handling wasn't assumed sufficient to protect against
 // the real-device WebKit compositor-desync bug rollBusyRef guards against,
 // only confirmed sufficient, or not, by re-running that bug's own original
-// rapid-tap repro — see DESIGN_SYSTEM.md). Sharing this one number is what
+// rapid-tap repro — see DESIGN_SYSTEM/mixer-bar.md). Sharing this one number is what
 // keeps the gate's own duration from silently drifting out of sync with
 // the roll it's protecting.
 //

@@ -90,7 +90,7 @@ const SIZE_CLASSES: Record<ActionButtonSize, string> = {
 // mixer, Clear ✕ Recommendations, RECOMMEND) that shared the same base type
 // treatment (font-mono/bold/text-xs/tracking-xl/uppercase, border-base
 // border-ink) but each duplicated it with small, easy-to-drift variations —
-// see DESIGN_SYSTEM.md for the full inventory this was built from.
+// see DESIGN_SYSTEM/sizing-and-header.md for the full inventory this was built from.
 //
 // `disabled` is handled uniformly across every variant (bg-disabled-bg/
 // text-disabled-text/shadow-none/cursor-not-allowed), not special-cased to

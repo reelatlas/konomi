@@ -91,7 +91,7 @@ export function RatingBadge({ averageScore }: RatingBadgeProps) {
           the plate set an explicit z-index — both are "positioned"
           elements (absolute/relative) with z-index:auto, so plain DOM
           order decides paint order here (later paints on top), the same
-          rule now documented in DESIGN_SYSTEM.md's Z-index scale section.
+          rule now documented in DESIGN_SYSTEM/foundations.md's Z-index scale section.
           That's what keeps the plate opaque and on top nearest the
           origin, with only each ghost's translated, non-overlapping
           sliver visible beyond its bottom-right edge. */}

@@ -295,7 +295,7 @@ function buildFilmTags(tagRows: RawFilmTagRow[], films: RawFilmSynthRow[]): TagI
   // documented: one chip no longer unions same-named entities/roles, so
   // selecting actor-De Niro matches only his acting credits. Identical
   // display names within one sub-tab are a KNOWN interim state until the
-  // multi-role/disambiguation UX (Phase 3b, DESIGN_SYSTEM parking lot).
+  // multi-role/disambiguation UX (Phase 3b, DESIGN_SYSTEM/app-shell.md parking lot).
   return [...storedTags, ...synthTags, ...genreTags].sort((a, b) => a.name.localeCompare(b.name));
 }
 

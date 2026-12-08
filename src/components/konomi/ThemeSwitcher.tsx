@@ -21,7 +21,7 @@ interface ThemeSwitcherProps {
 
 // Decorative flourish shown only in the hover subtext below the swatches —
 // a one-off UI pairing for this interaction, not a design token (see
-// DESIGN_SYSTEM.md's "decorative one-offs" note). Now a FLIPBOOK per theme
+// DESIGN_SYSTEM/hover-subtext.md's "decorative one-offs" note). Now a FLIPBOOK per theme
 // (user, 2026-07-24): hold-hover steps through the frames on an interval
 // and loops (GlyphCycle). Konomi = a garden growing in; Tide = fish
 // swimming past (both user-supplied sequences); Newsprint = ink density
@@ -29,7 +29,7 @@ interface ThemeSwitcherProps {
 const HOVER_GLYPHS: Record<ThemeKey, string[]> = {
   default: ["𖡼", "𖤣", "𖥧", "𖡼", "𓋼", "𖤣", "𖥧", "𓋼", "𓍊"],
   // Tide — FINAL (user, 2026-07-24, locked after 42 live-tried cuts; the
-  // full saga and the flipbook system are documented in DESIGN_SYSTEM.md
+  // full saga and the flipbook system are documented in DESIGN_SYSTEM/hover-subtext.md
   // "Glyph flipbooks"): the jellyfish sheds a mote, the mote drifts alone
   // (mid-water, then low) — all underwater, no surface event — and the
   // jellyfish returns carrying it.

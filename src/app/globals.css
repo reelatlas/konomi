@@ -147,7 +147,7 @@
   --radius-chip: 2px;
 
   /* Deliberate, narrow exception to "component-specific dimensions aren't
-     tokenized" (see DESIGN_SYSTEM.md): ResultCard's own height and the
+     tokenized" (see DESIGN_SYSTEM/foundations.md): ResultCard's own height and the
      Recommendations empty-state placeholder's min-height must always be
      identical, or the layout visibly jumps the moment results replace the
      placeholder. A CSS custom property is the only way two different
@@ -1040,7 +1040,7 @@
    which bakes in the identical "always start from a genuine before-state,
    never depend on the browser having already painted one" guarantee this
    app's own keyframe convention was hand-built to provide. See
-   RollingLabel.tsx's own comment and DESIGN_SYSTEM.md for the full
+   RollingLabel.tsx's own comment and DESIGN_SYSTEM/mixer-bar.md for the full
    migration writeup.
 
    ResultCard's enter/exit (RecommendationsBody.tsx's own results carousel)
@@ -1053,7 +1053,7 @@
    mechanism). Reduced motion is now handled globally by
    MotionConfig reducedMotion="user" (app/layout.tsx), not a per-component
    media-query override. See ResultCard.tsx/RecommendationsBody.tsx's own
-   comments and DESIGN_SYSTEM.md for the full migration writeup. */
+   comments and DESIGN_SYSTEM/mixer-bar.md for the full migration writeup. */
 
 /* ── Theme-switch cross-fade (View Transitions API) ──────────────────────────
    GRADUATED from sandbox A v5 (tag sandbox:theme-transition/A-v5; values in

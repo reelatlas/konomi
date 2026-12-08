@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 // rely on an explicit outside-pointerdown/click listener (not native blur)
 // to dismiss a tap-shown hint on touch — real device touch/focus/blur
 // timing has repeatedly proven unreliable in this app for that job (see
-// DESIGN_SYSTEM.md's own history on ResultCard's lock/swap hints and on
+// DESIGN_SYSTEM/hover-subtext.md on ResultCard's lock/swap hints and DESIGN_SYSTEM/mixer-bar.md on
 // RollingLabel's DOM-swap-under-the-touch-point family of bugs).
 export function useSupportsHover(): boolean {
   const [supportsHover, setSupportsHover] = useState(true);

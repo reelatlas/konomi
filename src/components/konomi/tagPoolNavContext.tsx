@@ -183,7 +183,7 @@ export function TagPoolNavProvider({ allTags, totalSeriesCount, onChipToggle, ch
   const showSubStrip = subTabsMode && visibleSubs.length > 1;
 
   // ---- Tag search ("search prunes the nav" — full spec + rationale in
-  // DESIGN_SYSTEM.md "Tag pool search"). Search is GLOBAL, always: one
+  // DESIGN_SYSTEM/tag-pool.md "Tag pool search"). Search is GLOBAL, always: one
   // field, in the persistent results header (v2 — moved out of the pool
   // panel; there is no in-panel search anymore). The nav itself is the
   // results display — tabs and sub-tabs whose sections hold no match DIM

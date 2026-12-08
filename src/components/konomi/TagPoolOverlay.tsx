@@ -201,7 +201,7 @@ export function TagPoolOverlay({ open, onClose, allTags, selectedTagIds, totalSe
   // Escape marks itself with preventDefault — the search field's
   // clear-query stage does — and this close only fires for unclaimed
   // ones. stopPropagation can't shield same-node document listeners in
-  // this App Router app; see the MixerBar/DESIGN_SYSTEM writeup.
+  // this App Router app; see DESIGN_SYSTEM/tag-pool.md (Search v2).
   const onCloseRef = useRef(onClose);
   // Every-render mirror effect (not a render-phase ref write, which the
   // repo's react-hooks/refs rule correctly rejects) — same idiom as

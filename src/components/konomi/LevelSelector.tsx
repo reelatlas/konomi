@@ -67,7 +67,7 @@ export function LevelSelector({ value, onChange, collapsed }: LevelSelectorProps
   // taps landed as if hitting a different element entirely, the same
   // family of real-device WebKit compositor desync this app has already
   // hit and fixed once before (MixerBar's edit-mode "mashing an empty slot
-  // glitches everything" bug, see DESIGN_SYSTEM.md), whose own root lesson
+  // glitches everything" bug, see DESIGN_SYSTEM/mixer-bar.md), whose own root lesson
   // was: don't hand the compositor a sudden, discontinuous change to
   // mishandle. Interrupting one roll mid-flight to immediately start
   // another is exactly that kind of discontinuity. Blocking overlapping

@@ -28,7 +28,7 @@
 // disambiguation for identical-name chips. 3b is NOT role-only: homonyms
 // are different PEOPLE (Michael Gough ×2 actors); the display hint comes
 // from film_tags.type minted at the adapter (e.g. TagInfo.role) — never
-// id-parsing in the UI. See DESIGN_SYSTEM "THE IDENTITY CONTRACT".
+// id-parsing in the UI. See DESIGN_SYSTEM/app-shell.md "THE IDENTITY CONTRACT".
 // If mixes ever persist or deep-link: persist IDS, never names.
 
 export interface Series {
@@ -160,7 +160,7 @@ export type MatchKey = "1" | "2" | "3";
 //     qualifying title is already on screen — a roll would change nothing.
 //     Loosen the mix, or Clear ✕ to re-roll the same pool fresh.
 //   "no-match": nothing in the catalog qualifies at all.
-// See DESIGN_SYSTEM.md's "Mixer error system" for the full model.
+// See DESIGN_SYSTEM/recommendations.md's "Mixer error system" for the full model.
 export type MixerError = "impossible-min" | "all-locked" | "no-new-matches" | "no-match" | null;
 
 // Tag pool visibility tier — "1" (Genres only) through "3" (All, the

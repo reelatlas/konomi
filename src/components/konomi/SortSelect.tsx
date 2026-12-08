@@ -29,7 +29,7 @@ function nextSort(key: SortKey): SortKey {
 
 // A native <select>, not a segmented control — this app's first version of
 // this control WAS a native select, later replaced with a segmented row to
-// match LevelSelector's shape (see DESIGN_SYSTEM.md). Moving back is a
+// match LevelSelector's shape (see DESIGN_SYSTEM/tag-pool.md). Moving back is a
 // deliberate choice this time, not a regression: a 4-option dropdown reads
 // as more standard/compact than 4 segmented buttons, and there's no longer
 // a "match LevelSelector's shape" pressure forcing this control's own shape
@@ -38,7 +38,7 @@ function nextSort(key: SortKey): SortKey {
 // earlier draft of that change was tried and reverted). `appearance-none`
 // strips the native
 // arrow so the custom "▾" (matching this app's own bordered/shadow control
-// style) replaces it — the same restyling approach DESIGN_SYSTEM.md's
+// style) replaces it — the same restyling approach DESIGN_SYSTEM/tag-pool.md's
 // now-removed note already flagged as the right starting point if a select
 // ever came back.
 export function SortSelect({ value, onChange, collapsed }: SortSelectProps) {

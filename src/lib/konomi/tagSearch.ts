@@ -1,7 +1,7 @@
 import type { TagInfo } from "./types";
 
 // Pure matching logic for the tag-pool search ("search prunes the nav" —
-// see DESIGN_SYSTEM.md "Tag pool search"). Kept side-free like tagPool.ts:
+// see DESIGN_SYSTEM/tag-pool.md "Tag pool search"). Kept side-free like tagPool.ts:
 // nothing here knows about sections or domains; TagPoolBody owns how
 // scores drive the nav.
 //
@@ -20,7 +20,7 @@ export function normalizeQuery(raw: string): string {
   return raw.trim().toLowerCase();
 }
 
-// Tag names are lowercase throughout the pool by convention (DESIGN_SYSTEM
+// Tag names are lowercase throughout the pool by convention (DESIGN_SYSTEM/tag-pool.md
 // "Tags render lowercase everywhere") — lowercased here anyway so a future
 // cased name can't silently break matching.
 export function matchScore(tagName: string, normQuery: string): 0 | 1 | 2 | 3 {

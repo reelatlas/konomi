@@ -75,7 +75,7 @@ export function RecommendButton({ filledCount, onRecommend, error, poolPending =
         // (kono-spin, 20s linear infinite) and are deliberately left
         // unclipped so they can overflow past MixerBar's own card on every
         // side, "the intended look, not a bug to contain" (see this file's
-        // own DESIGN_SYSTEM.md section — do not add overflow-hidden/clip
+        // own DESIGN_SYSTEM/mixer-bar.md section — do not add overflow-hidden/clip
         // anywhere in this stack to "fix" that, it was tried and reverted
         // by explicit request). The problem this actually fixes is
         // different from clipping: a rotating square's own axis-aligned

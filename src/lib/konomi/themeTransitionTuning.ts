@@ -27,7 +27,7 @@
  *              a freeze of looping animations during it). A v5's card spring-pop
  *              was built in 3 variants (subtle / full bounce / radial ripple),
  *              tested on-device, and REVERTED: animating the cards on a frequent
- *              action read as unwanted motion, not delight. See DESIGN_SYSTEM.md
+ *              action read as unwanted motion, not delight. See DESIGN_SYSTEM/foundations.md
  *              + SANDBOX_GRADUATIONS.md (REVERTED entry).
  */
 export const THEME_TRANSITION = {

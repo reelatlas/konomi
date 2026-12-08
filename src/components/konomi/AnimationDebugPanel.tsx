@@ -21,7 +21,7 @@ import {
 // regardless of which specific control is being tuned.
 //
 // Deliberately plain/functional styling, not this app's own bordered/
-// shadowed card treatment (DESIGN_SYSTEM.md) — a debug tool that visually
+// shadowed card treatment (DESIGN_SYSTEM/foundations.md) — a debug tool that visually
 // blended in with real UI would be more likely to get mistaken for one.
 const NUMBER_FIELDS: { key: keyof AnimationDebugValues; label: string; min: number; max: number; step: number; group: string }[] = [
   { key: "editPanelTransitionMs", label: "duration (ms)", min: 0, max: 1000, step: 10, group: "MixerBar panel (open/close/resize)" },

@@ -350,7 +350,7 @@ export function ResultsHeader({ hasResults, editMode, onOpenEditMode, onCloseEdi
                 fixed content width) — consistent with a real-device-only
                 WebKit quirk, the same class of issue as this app's own
                 documented iOS dashed-border clipping (see
-                DESIGN_SYSTEM.md). display:contents on the wrapping span
+                DESIGN_SYSTEM/foundations.md). display:contents on the wrapping span
                 (above) promotes this button to be a direct flex item of
                 the row it sits in; Safari has known bugs where a
                 contents-promoted child doesn't reliably keep the spec's

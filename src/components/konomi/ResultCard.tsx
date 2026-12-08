@@ -369,7 +369,7 @@ export function ResultCard({
       // the exclusive/inclusive pairing meets with zero gap or overlap.
       // Percentages, not fixed px, so card size still flexes smoothly
       // within each tier rather than jumping. Boundaries tuned live, not
-      // purely computed — see DESIGN_SYSTEM.md for the measured values.
+      // purely computed — see DESIGN_SYSTEM/recommendations.md for the measured values.
       //
       // The 1152px ceiling itself is unchanged: coupled to
       // DEFAULT_RESULT_COUNT (config.ts) — re-derive (5×208 + 4×16 gaps +
@@ -435,7 +435,7 @@ export function ResultCard({
       // carousel --result-card-height is clamped to cardWidth × 2.59 (max
       // 230×2.59 = exactly 596px, = 2×298) in globals.css so a very tall
       // viewport can't grow the card past what the filmstrip fills and leave a
-      // dead band under the reflection. See DESIGN_SYSTEM.md for the full
+      // dead band under the reflection. See DESIGN_SYSTEM/recommendations.md for the full
       // sizing derivation.
       className="h-[var(--result-card-height)] max-w-[230px] cursor-pointer pointer-events-auto max-[1152px]:flex-none max-[1152px]:snap-start min-[993px]:max-[1152px]:w-[22%] min-[741px]:max-[993px]:w-[30%] min-[501px]:max-[741px]:w-[46%] max-[501px]:w-[85%]"
     >
@@ -1003,7 +1003,7 @@ export function ResultCard({
                 title's own DOM position) so it reliably paints on top of
                 all of them via plain DOM order. Nothing here has an
                 explicit z-index, so order is what decides it (see
-                DESIGN_SYSTEM.md's Z-index scale section). */}
+                DESIGN_SYSTEM/foundations.md's Z-index scale section). */}
             <div className="absolute right-[24px] bottom-[22px]">
               <RatingBadge averageScore={series.averageScore} />
             </div>
@@ -1325,7 +1325,7 @@ export function ResultCard({
               {/* grid-rows-[minmax(0,1fr)], not bare "grid" and not even a
                   bare "1fr" row: two separate bugs, both confirmed live
                   before landing on this (full derivation in
-                  DESIGN_SYSTEM.md's "ResultCard's back face" section).
+                  DESIGN_SYSTEM/result-card.md's "ResultCard's back face" section).
                   Short version: an implicit track (no grid-template-rows
                   at all) sizes to fit its content, same as a plain block,
                   so ScrollFadeArea's root just grew to its full natural
@@ -1359,7 +1359,7 @@ export function ResultCard({
                     touch-none ancestor to carve an axis back out from, and
                     restricting it to touch-pan-y broke the carousel's own
                     horizontal swipe handoff on real iOS the one time that
-                    was tried unconditionally (see DESIGN_SYSTEM.md's
+                    was tried unconditionally (see DESIGN_SYSTEM/recommendations.md's
                     "Round five"). No snap either: this is plain scrolling
                     prose, not a row grid with real snap points to
                     register. */}

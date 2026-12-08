@@ -6,7 +6,7 @@ import type { ActionButtonSize } from "./ActionButton";
 // `group-hover/name:` to appear as complete static text to generate CSS for
 // them, so a template-interpolated group name would be invisible to it
 // (same constraint "Runtime-computed dimensions" documents for arbitrary-
-// value classes elsewhere — see DESIGN_SYSTEM.md). Two variants exist
+// value classes elsewhere — see DESIGN_SYSTEM/foundations.md). Two variants exist
 // because ScrollFadeArea's own root always carries one of these group
 // classes, and one caller (TagScrollArea) nests its ScrollFadeArea inside
 // another (the results carousel's) — sharing one name there meant hovering
@@ -118,7 +118,7 @@ type IconButtonProps = IconButtonBaseProps & IconButtonSizeProps;
 // lock/swap, ScrollFadeArea's scroll arrows, the results carousel's arrows)
 // that shared the same underlying shape (a small bordered, square-or-round
 // button wrapping one glyph/icon) but each duplicated the border/shadow/
-// size treatment with small variations — see DESIGN_SYSTEM.md for the full
+// size treatment with small variations — see DESIGN_SYSTEM/sizing-and-header.md for the full
 // inventory this was built from.
 //
 // `revealOnHover` takes one of RevealGroup's two literal values, not an

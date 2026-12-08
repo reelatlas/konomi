@@ -26,7 +26,7 @@ practice stands. The form is the kit's, the same in every project
 |---|---|
 | how we work here, and why; which doc to read for which task | `CLAUDE.md` (the router: "Before you build", "When to read other docs") |
 | a hard rule every session must follow | `AGENTS.md`, as a named `<!-- BEGIN:name -->` block |
-| a component, layout, motion or WebKit lesson: the cause and the fix | `DESIGN_SYSTEM.md`, under that component's or area's section |
+| a component, layout, motion or WebKit lesson | the rule and its reason in `DESIGN_SYSTEM.md`, under its area; the cause and the fix at the end of that area's part in `DESIGN_SYSTEM/`, under a heading that starts with its day |
 | an API's measured limits, a data trap, an alternative tried and rejected | `DATA_SOURCING.md` §2 (measured capabilities), §4 (rejected alternatives), §5 ("Traps found in the data") |
 | a step, a selector or a gotcha for driving the app headless | `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" or "Troubleshooting" |
 | an experiment shipped, changed or reverted from `_sandbox/` | `SANDBOX_GRADUATIONS.md` |

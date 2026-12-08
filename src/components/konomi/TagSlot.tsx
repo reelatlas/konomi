@@ -122,7 +122,7 @@ export function TagSlot({ index, tag, label, isDragOver, onDragOver, onDragLeave
         // border-dashed clips its left/right edges on iOS WebKit (all iOS
         // browsers) — cosmetic, empty-state only. Accepted. Do not "fix"
         // by swapping to outline-dashed (also clips) or SVG stroke
-        // (corners slide on resize). See DESIGN_SYSTEM.md.
+        // (corners slide on resize). See DESIGN_SYSTEM/foundations.md.
         //
         // border-[var(--muted)], not --ink, for the empty/dashed state —
         // matches the "MIX TAGS" empty-results placeholder's own dashed

@@ -26,7 +26,7 @@ import { useSyncExternalStore } from "react";
 // production behavior after this session ends.
 //
 // STATUS (2026-07-24): the timing rework is SETTLED — every default below
-// is a user-ruled final value (see DESIGN_SYSTEM.md "Timing rework
+// is a user-ruled final value (see DESIGN_SYSTEM/result-card.md "Timing rework
 // (2026-07-24)"), and AnimationDebugPanel is UNMOUNTED from KonomiApp
 // (file kept; re-mount it there to retune live). The store itself stays as
 // the single live source the animated components read — deliberately NOT

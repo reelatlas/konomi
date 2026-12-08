@@ -233,7 +233,7 @@ export function Masthead({ theme, onThemeChange, collapsed }: MastheadProps) {
       }}
       // mb-[space-2xl]: the masthead->recommendations gap is deliberately the
       // SAME 24px as every other frame gap in the app — one uniform gutter
-      // everywhere (see KonomiApp/DESIGN_SYSTEM.md). Flat across the whole
+      // everywhere (see KonomiApp and DESIGN_SYSTEM/app-shell.md). Flat across the whole
       // morph; the tilt slants this edge cosmetically but the gap token stays 24.
       //
       // wm-host: carries the --wm-* tuning vars the .wm-* rules read

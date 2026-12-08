@@ -160,7 +160,7 @@ export function ResultsFilterButton({ onLevelChange }: ResultsFilterButtonProps)
           // cardRef's — the old @min-[480px]/@max-[352px] numbers were
           // calibrated against that much wider box and can't be reused
           // here (this popover is always far narrower), see this file's
-          // own git history/DESIGN_SYSTEM.md for the live-bisected values
+          // own git history/DESIGN_SYSTEM/mixer-bar.md for the live-bisected values
           // actually used.
           //
           // w-max (max-content) + max-w-[min(340px,calc(100vw-6rem))]: the dialog

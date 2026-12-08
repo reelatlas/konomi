@@ -73,7 +73,7 @@ touch it. Reverted; don't re-add it as a shimmer/boundary fix.
 Per CLAUDE.md you still weigh Motion vs the alternative and name the call before
 implementing — the ladder is the starting position you argue *from*, not an
 auto-decision. Escalate a rung only for the reason named. Precedent (the earned
-case history behind each rung) lives in `DESIGN_SYSTEM.md`.
+case history behind each rung) lives in `DESIGN_SYSTEM/motion-and-dataviz.md`.
 
 1. Discrete state / hover / color / visibility toggle (A→B)
    → **CSS transition** (Tailwind `transition-*`). Nothing cheaper; no per-frame JS.
