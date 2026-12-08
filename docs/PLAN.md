@@ -32,6 +32,7 @@ Wanted, not shaped yet.
 - **R8 The promote contract's open questions**: the ten questions in `DATA_SOURCING.md` §10 (per-section floors, shorts, rarity heat, section weights, Konomi Essentials, anime films in Film mode, and the rest). Done when: each is settled or parked here with its trigger.
 - **R9 Lazy People tags on /film**: fetch People tags when that section opens or a search is typed, taking the film page to about 0.3 MB (`docs/proposals/server-side-recommend.md`, "Open"). Done when: /film loads People tags on demand and its page is measured.
 - **R10 The first d3 chart**: the d3 stack's starting defaults (token-seeded scales, `scaleSqrt`, one owner per coordinate, SVG until a few hundred nodes) are checked when the first chart ships (`AGENTS.md`, `animation-and-dataviz-stack`). Done when: a chart ships and the defaults are confirmed or corrected in `AGENTS.md` and `DESIGN_SYSTEM.md`.
+- **R23 the design system against the kit's read** (claude-kit R19, 2026-12-07): the kit read this repo's tokens, text styles, parts, inventory and guard against its frontend practice, a checker read every row again, and the list is `~/Projects/claude-kit/docs/runs/2026-12-07-milestone-6/sweep/konomi/gaps.md`: 21 rules it follows, 19 rows it lacks or does another way, 6 it does that the practice does not say. At the next tidy the list is read against the files as they then stand, and each row is fixed, kept as a row of "Where this project differs from the kit", or left with its reason. Done when: every row has one of the three.
 
 ## Parked
 
