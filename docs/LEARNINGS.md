@@ -85,3 +85,5 @@ The deleted names: nothing in this repo: what was left is fixed or listed in the
 Tailwind and a class in a comment: `DESIGN_SYSTEM.md` ▸ "Tokens and type" ("Never write a bracketed arbitrary-value class shape as an example"); general, proposed for the kit's `practices/pitfalls.md` ▸ tailwind (new, beside K137), kit: pending.
 The resume headings: `DATA_SOURCING.md` ▸ "How to read this doc"; general, proposed for the kit's `practices/docs-and-hygiene.md` ▸ "The state file: first read, last written" (new; nearest D5), kit: pending.
 The driver's notes: `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" and "Test". The ladder: `src/lib/konomi/tagSearch.test.ts`.
+
+Audited: 2026-12-08 at 4e5d847, through "2026-12-08: the repo brought level with the kit: the design doc split, the first full tidy" (three entries, eleven lessons; every Promoted home read and found true by the session, not by a blind checker)
