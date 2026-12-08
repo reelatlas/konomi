@@ -25,7 +25,7 @@ interface ResultsHeaderProps {
   // result set: locked + new + existing === total. lockedCount also drives the
   // unlock-all affordance (glow on hover, click clears all via onUnlockAll →
   // UNLOCK_ALL). Counts are computed in KonomiApp from results/locked/
-  // prevResultTitles.
+  // prevResultIds.
   lockedCount: number;
   newCount: number;
   existingCount: number;

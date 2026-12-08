@@ -204,8 +204,8 @@ export function TagPoolOverlay({ open, onClose, allTags, selectedTagIds, totalSe
   // this App Router app; see DESIGN_SYSTEM/tag-pool.md (Search v2).
   const onCloseRef = useRef(onClose);
   // Every-render mirror effect (not a render-phase ref write, which the
-  // repo's react-hooks/refs rule correctly rejects) — same idiom as
-  // MixerBar's onCloseEditModeRef.
+  // repo's react-hooks/refs rule correctly rejects) — the idiom
+  // MixerBar's onCloseEditModeRef used before edit mode was deleted.
   useEffect(() => {
     onCloseRef.current = onClose;
   });

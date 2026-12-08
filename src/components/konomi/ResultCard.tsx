@@ -49,7 +49,7 @@ interface ResultCardProps {
   // instance and its state persist across that toggle already.
   startWithSwapHint?: boolean;
   // Gates the rise+fade-IN keyframe (animate-card-enter, globals.css). Exactly
-  // `newTitles.includes(title) || isEnteringFromSwap`, computed by
+  // `newIds.includes(series.id) || isEnteringFromSwap`, computed by
   // RecommendationsBody: a card just sitting on screen never has this true on a
   // genuine mount, and a CSS keyframe never replays on a plain re-render —
   // which is the whole reason the card enter/exit is CSS and not Motion here

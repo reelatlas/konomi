@@ -220,9 +220,8 @@ export function TagPoolIcon({ className }: IconProps) {
 }
 
 // A plain up arrow spanning the icon's full height (tail at y=20, tip at
-// y=4) — MixerBar's edit-mode "resize to 100%" button, where 100% means
-// the pool panel's own max-resize ceiling (poolPanelMaxHeight), not the
-// raw viewport.
+// y=4) — TagPoolOverlay's "resize to 100%" button, where 100% means
+// the pool panel's own max-resize ceiling, not the raw viewport.
 export function ArrowUpIcon({ className }: IconProps) {
   return (
     <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

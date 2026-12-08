@@ -70,7 +70,7 @@ export interface KonomiState {
   // re-inserts its DOM node (observed live), which both fakes a "new card"
   // entrance and masks the Motion FLIP slide — with no class, a moved repeat
   // slides to its new slot instead, matching lock-compaction's slide.
-  // newTitles only changes here, in recommend()'s own loop, so lock/unlock
+  // newIds only changes here, in recommend()'s own loop, so lock/unlock
   // toggles never touch it. Reset to [] in clearRecs() for hygiene (state
   // describing a batch that's no longer current), though nothing currently
   // depends on that specific reset for correctness — see recommend()'s own

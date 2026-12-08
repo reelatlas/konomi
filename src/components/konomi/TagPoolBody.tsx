@@ -74,8 +74,8 @@ const STRIP_GAP = 12; // --space-lg
 // Bootstrap-only fallback for rowHeightPx (below) before the first real
 // ResizeObserver measurement lands — STRIP_GAP + SectionTabStrip's own
 // ~30px. Only needs to be a reasonable one-frame placeholder, the same
-// role EDIT_MODE_FIXED_ROWS_HEIGHT plays for MixerBar's own
-// fixedOverheadPx.
+// role EDIT_MODE_FIXED_ROWS_HEIGHT played for MixerBar's
+// fixedOverheadPx (both deleted with edit mode).
 const ROW_HEIGHT_BOOTSTRAP = 42;
 // Floor for the chip area specifically, independent of whatever
 // poolPanelHeightPx/rowHeightPx computes to — guards against a negative

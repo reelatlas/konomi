@@ -85,7 +85,7 @@ export const RADII = {
 // accents, 2 = control tier, 4 = surfaces/hero. Keys 3 and 5 deleted
 // (no consumers; the masthead's 8→4 collapse morph is its own distinct
 // tier, inlined in Masthead.tsx). `--elev-2-selected` (globals.css)
-// swaps ink → secondary at the same depth for selected/loaded states —
+// swaps ink → accent at the same depth for selected/loaded states —
 // renamed from "-accent" to avoid colliding with ActionButton's accent
 // background variant.
 export const ELEVATION = {

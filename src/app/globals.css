@@ -22,7 +22,7 @@
  * resolve to the actual self-hosted, next/font-fetched font file rather
  * than a same-named font the browser has no reason to ever load (the
  * exact trap the Space Mono bug fell into via the Google Fonts `<link>`
- * approach still used for Anton/Zen Kaku Gothic New below). */
+ * approach Anton/Zen Kaku Gothic New used until they moved to next/font too). */
 @theme {
   --font-mono: var(--font-ibm-plex-mono), monospace;
 }

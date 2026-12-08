@@ -133,7 +133,7 @@ function drawNextEmptyStateIndex(): number {
 // this was fixed (server picked one headline, client picked a different
 // one, forcing React to discard and re-render the whole tree). Same root
 // cause, and same fix, this codebase's own tagPoolPrefs.ts already
-// established for usePoolPanelHeight/useDefaultPoolPanelHeight: a
+// established for usePoolPanelHeightFraction: a
 // useSyncExternalStore-backed value, not useState+useEffect (rejected by
 // this project's own react-hooks/set-state-in-effect lint rule for the
 // extra cascading render it causes on every mount — see DESIGN_SYSTEM/mixer-bar.md's
@@ -781,8 +781,8 @@ export function RecommendationsBody({
         // changes, these two margins must be re-derived to match (6+16
         // again, with whatever the new numbers are) or the corresponding
         // edge card will drift off the content column's edge again — same
-        // "retune by hand if this changes" coupling as MIXER_BAR_SPACER/
-        // EDIT_MODE_FIXED_ROWS_HEIGHT elsewhere in this app, and for the
+        // "retune by hand if this changes" coupling MIXER_BAR_SPACER/
+        // EDIT_MODE_FIXED_ROWS_HEIGHT once had (both since deleted), and for the
         // same reason those stayed comments instead of a shared JS
         // constant: Tailwind's arbitrary-value classes need to be static
         // source text for its scanner to generate CSS for them at all — a
@@ -1029,7 +1029,7 @@ export function RecommendationsBody({
                   // together right now, not the total result count (which
                   // can include cards scrolled out of view at narrower
                   // tiers). staggerMs is itself defined at 5 cards (see
-                  // getEffectiveStaggerMs's own comment); paceCount is what
+                  // the stagger note in cardAnimTuning.ts); paceCount is what
                   // scales it down for smaller tiers/more locks. Computed
                   // once here, outside the per-card map below, since it's the
                   // same for every card this render.
