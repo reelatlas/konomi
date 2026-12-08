@@ -20,7 +20,6 @@ Ready to start, in order.
 
 - **R2 Promote as one transaction**: `scripts/promote-tmdb.ts` deletes and refills the three film catalog tables without a transaction, so a run that fails halfway leaves a gap (decided 2026-10-28). Done when: the rebuild runs in one transaction and a failed run leaves the old catalog in place.
 - **R3 Token calls**: dark button text and Android zoom are two token calls of mine still open. Done when: I have made both and the tokens and `DESIGN_SYSTEM.md` say them.
-- **R4 Design system drift**: `DESIGN_SYSTEM.md` has drifted from the token files it mirrors. Done when: its values match `src/lib/konomi/tokens.ts`, `themes.ts` and `src/app/globals.css`. Since 2026-12-08 the doc states no value (it names the file that holds each), and the old tables are history in `DESIGN_SYSTEM/foundations.md`, with the eleven places they had drifted listed in `docs/proposals/2026-12-08-r30-level-with-kit.md`. What is left is mine: which doc stands on fractional borders (that record, my call 2), and whether this item is then done.
 - **R5 The shared gate items**: a named `check` script, a format check in the gate, pinned CI runners, a migrations runbook section (decided 2026-10-28, for konomi and mangamapper both). Done when: `npm run check` runs the gate with a format check, the workflow's runners are pinned, and the runbook section exists.
 - **R6 d3 packages and bisect branches**: whether the d3 packages and the six `bisect/*` branches stay is my call. Done when: I have decided and each is kept or removed.
 - **R7 Tag consolidation**: section by section, Crime the big open one (`DATA_SOURCING.md` §9, "Current state & how to resume"). Done when: §9's pruning covers every section. Read 2026-12-08: the data doc's own later sections say this is finished (its checkpoint of 2026-07-24: steps ①–④ done, 0 loose, 0 on hold; Crime & Justice done; step ⑤ shipped). Whether it moves to Done is my call (the record of 2026-12-08, my call 6).
@@ -54,6 +53,7 @@ Set aside, each with what would bring it back.
 
 Newest first, one line each.
 
+- 2026-12-08 **R4 Design system drift**: the design doc states no value now (each rule names the file that holds it), the old tables are history in `DESIGN_SYSTEM/foundations.md`, and on fractional borders `AGENTS.md` stands: a new weight is a whole pixel, the hairline the one fractional width, kept by my ruling (my answer to call 2 of `docs/proposals/2026-12-08-r30-level-with-kit.md`).
 - 2026-10-28 **R0 setup**: the kit Profile is in `CLAUDE.md`; the gate is types, lint, unit tests and build; a push to main deploys production on Vercel and a branch push builds a preview.
 - 2026-10-28 **R16 Server-side recommend for /film**: scoring in Postgres (`recommend_films`, migration 0013) behind `/api/pool`; the film page went from 8.6 to 1.2 MB.
 - 2026-10-28 **R17 The catalog packed on the wire**: the film page went from 17.6 to 8.6 MB.
