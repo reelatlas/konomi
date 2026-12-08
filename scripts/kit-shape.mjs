@@ -9,9 +9,9 @@
 // Where the kit is not on the machine (a CI runner, a clone on a machine that has no kit), it says so and
 // passes: the floor is held wherever the work is done, and CI runs the project's own steps.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, parse } from 'node:path';
+import { dirname, join, parse, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // the repo is the nearest folder above this file that holds a CLAUDE.md, wherever the gate was started from
@@ -28,12 +28,32 @@ if (!existsSync(tool)) {
   process.exit(0);
 }
 
+// Each run of the check is recorded where git keeps what it never tracks (the repo's own git folder): the time,
+// the commit in hand, the status, a line a run. A session reads when the step last ran here; the file is never a
+// change, a commit or a conflict, and it is this machine's alone. A run that cannot be recorded is still a run.
+function record(status) {
+  try {
+    // from a git hook or a linked worktree, git's own variables would point this call at the caller's repo
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'].includes(k)));
+    const g = spawnSync('git', ['-C', repo, 'rev-parse', '--git-path', 'kit-shape-run', 'HEAD'], { encoding: 'utf8', env });
+    const [path, head] = (g.stdout || '').split(/\r?\n/);
+    if (!path) return;
+    const file = resolve(repo, path);
+    const before = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
+    before.push(`${new Date().toISOString()} ${/^[0-9a-f]{40,64}$/.test(head || '') ? head : 'none'} ${status}`);
+    writeFileSync(file, before.slice(-50).join('\n') + '\n');
+  } catch {
+    // nothing: the step's status is the check's own
+  }
+}
+
 // `python` first: on Windows `python3` opens the Store. A Mac has no `python`, so the second is tried there.
 for (const py of ['python', 'python3']) {
   const r = spawnSync(py, ['-I', tool, repo, '--strict'], { encoding: 'utf8' });
   if (r.error) continue; // that name is no program on this machine
   process.stdout.write(r.stdout || '');
   process.stderr.write(r.stderr || '');
+  record(r.status ?? 1);
   process.exit(r.status ?? 1);
 }
 console.error('FAIL   the kit\'s shape check could not run: no `python` or `python3` on the PATH');
