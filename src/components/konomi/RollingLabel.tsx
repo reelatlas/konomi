@@ -61,33 +61,22 @@ interface RollingLabelProps {
 // LevelSelector.tsx for the reference implementation, and DESIGN_SYSTEM/mixer-bar.md
 // for the full incident writeup.
 //
-// Exported so each caller's own collapsed onClick can gate against firing a
-// second `onChange` before this component's own roll has actually finished
-// (see each caller's own comment on why that gate exists at all, and why it
-// stays in place — rollBusyRef was NOT removed by this migration; Motion's
-// own interruption handling wasn't assumed sufficient to protect against
-// the real-device WebKit compositor-desync bug rollBusyRef guards against,
-// only confirmed sufficient, or not, by re-running that bug's own original
-// rapid-tap repro — see DESIGN_SYSTEM/mixer-bar.md). Sharing this one number is what
-// keeps the gate's own duration from silently drifting out of sync with
-// the roll it's protecting.
-//
-// Kept as a plain constant (not read from animationDebugStore) — this is
-// the fallback/default every caller's own rollBusyRef gate uses; those
-// callers (MatchSelector.tsx/LevelSelector.tsx/SortSelect.tsx) read the
-// LIVE, possibly-debug-panel-tweaked value directly via
-// getAnimationDebugValues().rollDurationMs instead, at the exact moment
-// their own gate is armed, so the gate's duration can never drift from
-// whatever this component itself is actually about to animate for
-// (below) — this constant only still exists as ANIMATION_DEBUG_DEFAULTS'
-// own source of truth (animationDebugStore.ts) and for any caller that
-// doesn't care about live-tweaking.
-export const ROLL_DURATION_MS = 120;
+// The roll's duration is one number shared with each caller's own collapsed
+// onClick gate, so a second `onChange` cannot fire before this component's
+// roll has finished (see each caller's own comment on why that gate exists
+// at all, and why it stays in place — rollBusyRef was NOT removed by the
+// Motion migration; Motion's own interruption handling wasn't assumed
+// sufficient to protect against the real-device WebKit compositor-desync
+// bug rollBusyRef guards against, only confirmed sufficient, or not, by
+// re-running that bug's own original rapid-tap repro — see
+// DESIGN_SYSTEM/mixer-bar.md). The number is ROLL_DURATION_MS in
+// rollTuning.ts; this component and the callers' gates both read it through
+// animationDebugStore (rollDurationMs), whose default it is.
 
 export function RollingLabel({ value, sizeToWidestOf, className }: RollingLabelProps) {
-  // Live-tweakable via AnimationDebugPanel.tsx — see animationDebugStore.ts's
-  // own top-of-file comment for why (a temporary tuning aid, remove once
-  // settled). Defaults to this file's own original 220ms/easeOut.
+  // Read from the store so AnimationDebugPanel.tsx can retune it live when
+  // it is mounted (animationDebugStore.ts's top-of-file comment). The
+  // defaults are rollTuning.ts's ROLL_DURATION_MS and "easeOut".
   const { rollDurationMs, rollEase } = useAnimationDebugValues();
 
   // Don't roll on the initial hydration settle. Every caller feeds this from a

@@ -59,9 +59,9 @@ export function MatchSelector({ value, onChange, collapsed }: MatchSelectorProps
   function handleCollapsedClick(e: MouseEvent<HTMLButtonElement>) {
     if (rollBusyRef.current) return;
     rollBusyRef.current = true;
-    // Live value, not the static import — see RollingLabel.tsx's own
-    // comment on ROLL_DURATION_MS for why this reads the debug-panel-
-    // tweakable duration instead.
+    // Live value from the store, not the constant — see rollTuning.ts's
+    // comment on ROLL_DURATION_MS for why the gate reads the same number
+    // the roll is about to run for.
     setTimeout(() => {
       rollBusyRef.current = false;
     }, getAnimationDebugValues().rollDurationMs);

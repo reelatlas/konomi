@@ -124,9 +124,9 @@ export function ResultCard({
   layoutDependency,
   clearSlide,
 }: ResultCardProps) {
-  // Live-tweakable via AnimationDebugPanel.tsx — see animationDebugStore.ts's
-  // own top-of-file comment for why (a temporary tuning aid, remove once
-  // settled). Defaults to cardAnimTuning.ts's own original values.
+  // Read from the store so AnimationDebugPanel.tsx can retune it live when
+  // it is mounted (animationDebugStore.ts's top-of-file comment). The
+  // defaults are cardAnimTuning.ts's constants.
   const animationDebug = useAnimationDebugValues();
   const domain = useDomain();
   // prefers-reduced-motion disables the FLIP slide (snapping to the new slot is

@@ -1,24 +1,28 @@
 import { DEFAULT_RESULT_COUNT } from "@/lib/konomi/config";
+import type { NamedEase } from "./animationDebugStore";
 
 // Named constants for the result-card enter/exit animation
 // (RecommendationsBody.tsx / ResultCard.tsx) — same convention as
-// ROLL_DURATION_MS (RollingLabel.tsx) / EDIT_PANEL_TRANSITION_MS
-// (MixerBar.tsx). Values settled twice: the original pass via a
-// CardAnimDebugPanel (removed once settled), then re-tuned 2026-07-24 via
-// AnimationDebugPanel for the timing rework (300→600 / 50→90 / 8→12,
-// user-ruled). While that panel is mounted, the LIVE source is
-// animationDebugStore's defaults — keep these mirrors in sync with it.
+// ROLL_DURATION_MS (rollTuning.ts). Values settled twice: the original pass
+// via a CardAnimDebugPanel (removed once settled), then re-tuned 2026-07-24
+// via AnimationDebugPanel for the timing rework (duration 300→600, stagger
+// to 60, distance 8→12, user-ruled). These are the SOURCE:
+// animationDebugStore's ANIMATION_DEBUG_DEFAULTS imports them, and the
+// animated components read the store, so a value is changed here and
+// nowhere else (AGENTS.md: timing/easing as named constants in a
+// `*Tuning.ts`). The type import above is erased at build, so this file
+// and the store do not load each other in a circle.
 export const CARD_ANIM_DURATION_MS = 600;
 export const CARD_ANIM_STAGGER_MS = 60;
 export const CARD_ANIM_DISTANCE_PX = 12;
-// Cubic-bezier control points, not a CSS `cubic-bezier(...)` string —
-// ResultCard.tsx feeds these straight to Motion's `ease` (motion/react),
-// which takes the same four numbers a CSS cubic-bezier() would, just as a
-// plain tuple rather than CSS function syntax. Value unchanged from the
-// pre-Motion CSS keyframes this replaced (see DESIGN_SYSTEM/mixer-bar.md for that
-// migration): cubic-bezier(0,0,.2,1) === [0, 0, 0.2, 1].
-export const CARD_ANIM_EASE_IN: [number, number, number, number] = [0, 0, 0.2, 1];
-export const CARD_ANIM_EASE_OUT: [number, number, number, number] = [0, 0, 0.2, 1];
+// Ease NAMES, as the store holds them. The curve a name means is in
+// animationDebugStore's NAMED_EASE_BEZIER: "easeOut" there is this app's
+// shipped deceleration curve, cubic-bezier(0, 0, 0.2, 1) — the same four
+// numbers these two constants held as tuples until 2026-12-08, when nothing
+// read the tuples. The cards' enter/exit are CSS keyframes (ResultCard.tsx),
+// which take the curve through namedEaseToCss().
+export const CARD_ANIM_EASE_IN: NamedEase = "easeOut";
+export const CARD_ANIM_EASE_OUT: NamedEase = "easeOut";
 
 // Stagger scaling is RETIRED (step 0, user-ruled 2026-07-24): the stagger
 // is flat at every width and lock count. History: the original model scaled

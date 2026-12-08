@@ -1,6 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  CARD_ANIM_DISTANCE_PX,
+  CARD_ANIM_DURATION_MS,
+  CARD_ANIM_EASE_IN,
+  CARD_ANIM_EASE_OUT,
+  CARD_ANIM_STAGGER_MS,
+  CARD_ANIM_STAGGER_STEP_MS,
+  CARD_CLEAR_SLIDE_DURATION_MS,
+  CARD_SLIDE_DURATION_MS,
+} from "./cardAnimTuning";
+import { ROLL_DURATION_MS } from "./rollTuning";
 
 // A single, shared, live-tweakable source of truth for every animation
 // constant across the app's Motion migration (motion/react) — built
@@ -34,9 +45,9 @@ import { useSyncExternalStore } from "react";
 // MatchSelector/LevelSelector/SortSelect/ResultCard/RecommendationsBody
 // already read it, the never-changing values cost nothing at runtime, and
 // keeping it makes the next retune a one-line panel re-mount instead of
-// re-threading nine files. The named constants in cardAnimTuning.ts /
-// RollingLabel.tsx are kept mirrored to these defaults — update both
-// together.
+// re-threading nine files. The card and roll defaults below ARE the named
+// constants in cardAnimTuning.ts / rollTuning.ts, imported: a shipped value
+// is changed there.
 
 export type NamedEase =
   | "linear"
@@ -95,8 +106,7 @@ export interface AnimationDebugValues {
   editPanelTransitionMs: number;
   editPanelEase: NamedEase;
   // RollingLabel's slot-machine roll (MatchSelector/LevelSelector/
-  // SortSelect's collapsed forms) — see that file's own ROLL_DURATION_MS/
-  // ROLL_TRANSITION.
+  // SortSelect's collapsed forms) — see rollTuning.ts's ROLL_DURATION_MS.
   rollDurationMs: number;
   rollEase: NamedEase;
   // Result-card enter/exit + stagger — see cardAnimTuning.ts's own
@@ -156,32 +166,33 @@ export interface AnimationDebugValues {
 // live in this panel, ruled by the user), superseding the original
 // pre-panel constants. The contract is unchanged: opening this panel and
 // touching nothing must reproduce the app's real, current behavior — these
-// ARE that behavior now, mirrored into each file's own constant
-// (cardAnimTuning.ts CARD_ANIM_*/CARD_SLIDE_*, RollingLabel.tsx
-// ROLL_DURATION_MS).
+// ARE that behavior now. The card and roll values are imported from their
+// tuning files (cardAnimTuning.ts CARD_ANIM_*/CARD_SLIDE_*, rollTuning.ts
+// ROLL_DURATION_MS), which are their source; the edit-panel and empty-state
+// values have no constant of their own and stand here.
 export const ANIMATION_DEBUG_DEFAULTS: AnimationDebugValues = {
   editPanelTransitionMs: 180,
   editPanelEase: "easeInOut",
-  rollDurationMs: 120,
+  rollDurationMs: ROLL_DURATION_MS,
   rollEase: "easeOut",
-  cardDurationMs: 600,
-  cardStaggerMs: 60,
-  cardDistancePx: 12,
-  // "easeOut" here is the app's shipped deceleration curve
+  cardDurationMs: CARD_ANIM_DURATION_MS,
+  cardStaggerMs: CARD_ANIM_STAGGER_MS,
+  cardDistancePx: CARD_ANIM_DISTANCE_PX,
+  // Both are "easeOut", the app's shipped deceleration curve
   // cubic-bezier(0,0,.2,1) — see NAMED_EASE_BEZIER above.
-  cardEaseIn: "easeOut",
-  cardEaseOut: "easeOut",
+  cardEaseIn: CARD_ANIM_EASE_IN,
+  cardEaseOut: CARD_ANIM_EASE_OUT,
   // 0 — user-ruled: the progressive "tighten as cards get fewer" rule is
   // RETIRED; the stagger is flat at every width/lock count. The stepped
   // machinery stays (getSteppedStaggerMs) purely as the seam to bring it
   // back by raising this number.
-  staggerStepMs: 0,
-  slideDurationMs: 700,
+  staggerStepMs: CARD_ANIM_STAGGER_STEP_MS,
+  slideDurationMs: CARD_SLIDE_DURATION_MS,
   slideEase: "easeOut",
   // Faster than the recommend-time slide on purpose (see the field's own
   // comment above): the post-Clear compaction plays in isolation after the
   // exit sweep, where the same duration reads much slower.
-  clearSlideDurationMs: 380,
+  clearSlideDurationMs: CARD_CLEAR_SLIDE_DURATION_MS,
   // Settled 2026-07-24 (user-ruled): the entrance starts 20px below, waits
   // 120ms so the departing cards visibly begin leaving first, then rises in
   // over 440ms; the exit is a quick light 240ms/12px lift with no delay —
