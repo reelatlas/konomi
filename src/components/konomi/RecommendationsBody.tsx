@@ -616,9 +616,7 @@ export function RecommendationsBody({
         // @container width by construction (both are the shared max-w column
         // minus one px-2xl each side minus a border-base), so the 561/481
         // breakpoints mirror MixerBar's rungs to within a pixel. inline-size
-        // only, so the box's own min-height/vertical centering is unaffected;
-        // FilterControls carries its own nested @container, so it still queries
-        // itself, not this box.
+        // only, so the box's own min-height/vertical centering is unaffected.
         // emptyBoxOverlay -> absolute inset-x-0 top-0: while the results grid
         // co-renders (recommend exit, or the clear overlap window), the box floats
         // above it without adding its own height. top-0 IS the resting

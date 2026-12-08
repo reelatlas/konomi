@@ -142,30 +142,6 @@ interface ScrollFadeAreaProps {
   // 0 — every other horizontal caller has no such asymmetry and sees no
   // behavior change.
   arrowVerticalOffsetPx?: number;
-  // Opt-in only: sets pointer-events-none on every structural wrapper div
-  // this component owns (its own root, the scroll viewport, and the
-  // content wrapper around `children`) — none of which have any visible
-  // content of their own, they just size themselves to fit whatever's
-  // inside. That "fit the content" sizing is exactly the problem this
-  // exists for: a caller whose children carry real-but-invisible padding
-  // (RecommendationsBody's flip-bulge pt/pb-[40px], canceled back to zero
-  // *visually* via a negative margin on an ancestor, but still real,
-  // hit-testable layout space on every wrapper in between) makes those
-  // wrappers geometrically overlap whatever sits next to this component on
-  // the page — confirmed live as a real bug: RecommendationsBody's own
-  // padding made this component's contentRef div silently swallow clicks
-  // meant for ResultsHeader's Clear ✕ button sitting just above it, even
-  // though nothing was visibly covering it. pointer-events-none on these
-  // wrappers makes them transparent to clicks, falling through to whatever
-  // page content is actually there; every piece of *real* interactive
-  // content inside must then explicitly set its own pointer-events-auto to
-  // opt back in (ResultCard.tsx does; IconButton.tsx now always does,
-  // unconditionally, so this component's own arrow buttons — direct
-  // children of the root this flips to none — don't need special-casing
-  // here). Defaults to false/unset: every other ScrollFadeArea consumer
-  // (the chip area, section tabs, per-card tag rows) has no equivalent
-  // padding trick and no reason to pay this cost.
-  disableWrapperPointerEvents?: boolean;
   // Opt-in touch-action axis restriction (touch-pan-x/touch-pan-y on the
   // scroll viewport itself) — added for, and only actually needed by,
   // MixerBar's own three ScrollFadeArea instances (its filters row,
@@ -304,7 +280,6 @@ export function ScrollFadeArea({
   arrowShadow = false,
   arrowInset = 0,
   arrowVerticalOffsetPx = 0,
-  disableWrapperPointerEvents = false,
   restrictTouchAction = false,
   fitContent = false,
   edgeMaskSize,
@@ -564,7 +539,7 @@ export function ScrollFadeArea({
   const showEndGradient = hasOverflow && !atEnd;
 
   return (
-    <div className={[GROUP_CLASSES[groupName], disableWrapperPointerEvents ? "pointer-events-none" : ""].join(" ")}>
+    <div className={GROUP_CLASSES[groupName]}>
       {/* No onWheel handler here, deliberately — an earlier horizontal-only
           version summed e.deltaX + e.deltaY into scrollLeft, specifically
           so a plain vertical mouse wheel (no native horizontal capability)
@@ -726,7 +701,6 @@ export function ScrollFadeArea({
           // axis chaining fix intact while no longer blocking the
           // orthogonal axis on a nested, cross-axis scroller.
           horizontal ? "overscroll-x-contain" : "overscroll-y-contain",
-          disableWrapperPointerEvents ? "pointer-events-none" : "",
         ].join(" ")}
       >
         {/* w-max, fitContent opt-in only (not just horizontal — see that
@@ -755,7 +729,7 @@ export function ScrollFadeArea({
             changes it was always meant to. */}
         <div
           ref={contentRef}
-          className={[fitContent ? "w-max" : "", disableWrapperPointerEvents ? "pointer-events-none" : ""].join(" ")}
+          className={fitContent ? "w-max" : ""}
         >
           {children}
         </div>

@@ -13,7 +13,6 @@ date: `python3 -I ~/Projects/claude-kit/tooling/inventory.py --write`.
 | ArrowsShuffleIcon | atom | | src/components/konomi/icons.tsx |
 | ArrowUpHalfIcon | atom | | src/components/konomi/icons.tsx |
 | ArrowUpIcon | atom | | src/components/konomi/icons.tsx |
-| CheckIcon | atom | | src/components/konomi/icons.tsx |
 | CloseIcon | atom | | src/components/konomi/icons.tsx |
 | DiceIcon | atom | | src/components/konomi/icons.tsx |
 | EraserIcon | atom | | src/components/konomi/icons.tsx |
@@ -36,7 +35,6 @@ date: `python3 -I ~/Projects/claude-kit/tooling/inventory.py --write`.
 | TagIcon | atom | | src/components/konomi/icons.tsx |
 | TagPoolIcon | atom | | src/components/konomi/icons.tsx |
 | TagSlot | atom | | src/components/konomi/TagSlot.tsx |
-| TitleWithSubtitle | atom | | src/components/konomi/TitleWithSubtitle.tsx |
 | WordmarkDraw | atom | | src/components/konomi/WordmarkDraw.tsx |
 | LevelSelector | molecule | GlyphCycle, RollingLabel | src/components/konomi/LevelSelector.tsx |
 | MatchSelector | molecule | RollingLabel | src/components/konomi/MatchSelector.tsx |
@@ -64,7 +62,7 @@ date: `python3 -I ~/Projects/claude-kit/tooling/inventory.py --write`.
 | global-error | page | | src/app/global-error.tsx |
 | loading | page | | src/app/loading.tsx |
 
-58 parts: 33 atoms, 7 molecules, 12 organisms, 1 template, 5 pages, 0 unsure.
+56 parts: 31 atoms, 7 molecules, 12 organisms, 1 template, 5 pages, 0 unsure.
 Tokens: src/lib/konomi/tokens.ts (20 named values), src/lib/konomi/themes.ts (17 named values), src/app/globals.css (67 named values).
 
 ## Foundations

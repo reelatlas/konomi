@@ -143,7 +143,7 @@ const RUNG_RE = /@?(?:max|min)-\[\d+px\]:[a-z-]+|max-\[\d+px\]:[a-z-]+|min-\[\d+
 
 // Dead-variant scan: declared options vs call-site usage.
 const deadVariantChecks = [
-  { what: "ActionButton variant", options: ["outline", "filled", "inverted", "cta", "header", "header-action"], pattern: (o) => `variant="${o}"` },
+  { what: "ActionButton variant", options: ["outline", "filled", "cta", "header", "header-action"], pattern: (o) => `variant="${o}"` },
   { what: "ActionButton size", options: ["md", "sm"], pattern: (o) => `size="${o}"` },
   { what: "IconButton border", options: ["hair", "thin", "base", "none"], pattern: (o) => `border="${o}"` },
   { what: "IconButton shape", options: ["circle", "square"], pattern: (o) => `shape="${o}"` },

@@ -1,4 +1,4 @@
-export type ActionButtonVariant = "outline" | "filled" | "inverted" | "cta" | "header" | "header-action";
+export type ActionButtonVariant = "outline" | "filled" | "cta" | "header" | "header-action";
 export type ActionButtonSize = "md" | "sm";
 
 interface ActionButtonProps {
@@ -20,8 +20,8 @@ interface ActionButtonProps {
   // 2026-07-26): any button rendered there passes shadow={false} — one
   // prop, no per-component logic, exactly as ruled ("if it's in the
   // header row, it will not apply the shadow"). Everywhere else the
-  // variant's tier shadow applies (outline/filled elev-2, accent elev-4,
-  // inverted none by design).
+  // variant's tier shadow applies (outline, filled and cta at elev-2; the
+  // two header variants carry none).
   shadow?: boolean;
   disabled?: boolean;
   onClick?: () => void;
@@ -107,8 +107,6 @@ export function ActionButton({ variant, ctaColor, engaged, size = "md", shadow =
         // as a matching pair; only the fill differs.
         outline: "bg-transparent text-[var(--ink)] cursor-pointer",
         filled: "bg-[var(--fill)] text-[var(--ink)] cursor-pointer",
-        // No shadow ever — the inverted look is deliberately flat.
-        inverted: "bg-[var(--ink)] text-[var(--bg)] cursor-pointer",
         cta:
           ctaColor === "accent"
             ? "bg-[var(--accent)] text-[var(--on-accent)] cursor-pointer"
@@ -128,9 +126,9 @@ export function ActionButton({ variant, ctaColor, engaged, size = "md", shadow =
   // one string — the cascade-order trap): ALL button variants sit at the
   // control tier elev-2 now — RECOMMEND moved down from elev-4
   // (user-ruled 2026-07-26: it stood out too much at 5; its cta color
-  // already carries the emphasis). inverted = none by design;
+  // already carries the emphasis).
   // shadow={false} = the header-flat rule.
-  const shadowClass = disabled || !shadow ? "" : { outline: "shadow-[var(--elev-2)]", filled: "shadow-[var(--elev-2)]", inverted: "", cta: "shadow-[var(--elev-2)]", header: "", "header-action": "" }[variant];
+  const shadowClass = disabled || !shadow ? "" : { outline: "shadow-[var(--elev-2)]", filled: "shadow-[var(--elev-2)]", cta: "shadow-[var(--elev-2)]", header: "", "header-action": "" }[variant];
 
   return (
     <button

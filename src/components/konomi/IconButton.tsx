@@ -170,9 +170,9 @@ export function IconButton({
         // clickable regardless of what an ancestor's own pointer-events
         // value happens to be — this is inherited by default, so without
         // an explicit override here, a button rendered inside a
-        // pointer-events-none ancestor (e.g. ScrollFadeArea's structural
-        // wrapper divs, when disableWrapperPointerEvents is set — see that
-        // component's own comment) would silently stop receiving clicks
+        // pointer-events-none ancestor (as ScrollFadeArea's structural
+        // wrapper divs were under a prop removed 2026-12-08, and as
+        // RecommendationsBody's results grid is) would silently stop receiving clicks
         // too, purely as a side effect of layout plumbing that has nothing
         // to do with this button's own intended behavior.
         // focus-ring-inset: the app's one keyboard-focus regime — see

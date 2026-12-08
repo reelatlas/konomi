@@ -345,25 +345,6 @@ export function EraserIcon({ className }: IconProps) {
   );
 }
 
-// A simple checkmark — "confirm/done" glyph.
-export function CheckIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 12.5 9.5 18 20 6.5" />
-    </svg>
-  );
-}
-
 // A plain "X" — two crossing diagonals. Used both as Clear results' own
 // icon-only collapsed form (ResultsHeader) and as MixerBar's edit-panel
 // close button, sharing one glyph for "dismiss/close" across both. 16×16,

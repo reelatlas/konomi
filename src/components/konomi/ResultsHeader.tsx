@@ -146,8 +146,8 @@ export function ResultsHeader({ hasResults, editMode, onOpenEditMode, onCloseEdi
     // (this row's previous behavior) is gone entirely, not just retuned.
     //
     // Staying single-line at narrow widths instead relies on dropping the
-    // title's own JP companion span (see TitleWithSubtitle's subtitleClassName
-    // below) rather than wrapping — min-w-0 lets this group actually
+    // title's own JP companion span (TitleWithSubtitle's subtitleClassName,
+    // a component removed after the header title was) rather than wrapping — min-w-0 lets this group actually
     // shrink to make room for it before that breakpoint, and stops the
     // row itself from ever being forced wider than available space.
     //
