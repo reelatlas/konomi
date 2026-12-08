@@ -2536,5 +2536,10 @@ Still open:
 | `supabase/migrations/0009_*` | TMDB landing tables + exclusions log |
 | `supabase/migrations/0010_*` | service_role grants (RLS ≠ grants — see 0002/0003) |
 | `supabase/migrations/0011_*` | drops the payload GIN index |
+| `scripts/promote-tmdb.ts` | promotes `raw_tmdb_movies` into the film catalog (`films`/`film_tags`/`film_tag_links`), a full rebuild from `tag-rules/master.json` and `tag-rules/adapter-config.json` |
+| `scripts/delta-report-tmdb.ts` | the import delta report, run after every pull; writes `delta-report.html` (ignored by git) |
+| `supabase/migrations/0012_*` | the film catalog partition, the promote's target |
+| `supabase/migrations/0013_*` | `recommend_films`, the server-side recommend for `/film` |
+| `tag-rules/` | the alias map (`master.json`), the promote's knobs (`adapter-config.json`), the per-section ledgers and snapshots |
 
-Run: `npm run import:anilist` · `npm run import:tmdb`
+Run: `npm run import:anilist` · `npm run import:tmdb` · `npm run promote:tmdb` · `npm run delta:tmdb`

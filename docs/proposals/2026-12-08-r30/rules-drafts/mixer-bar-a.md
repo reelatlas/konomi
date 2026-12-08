@@ -1,0 +1,16 @@
+# MixerBar, first half: rules that still stand
+
+- **Keep the tag pool in its overlay; never grow the mixer bar to hold it again.** Why: the bar that grew upward needed a negative-margin trick and hit seven measurement feedback loops; an overlay pushes no layout. Where: `TagPoolOverlay.tsx`, `MixerBar.tsx` (header comment). History: "The single box that grows: how edit" (`DESIGN_SYSTEM/mixer-bar.md`).
+- **Attach a drag's move and end listeners to `window`, and freeze the size ceiling when the drag starts.** Why: the grip can unmount mid-drag, which left the drag stuck, and clamping again to a live ceiling made the panel jump when a phone's address bar resized the view. Where: `handleResizeStart` in `TagPoolOverlay.tsx`. History: "Pool panel height: exact, not a cap" (`DESIGN_SYSTEM/mixer-bar.md`).
+- **Read `window` during render only through `useSyncExternalStore` with a server snapshot.** Why: a `typeof window` guard stops the crash but not the hydration mismatch, and hidden elements are compared too. Where: `tagPoolPrefs.ts` (`usePoolPanelHeightFraction`). History: "Pool panel height: exact, not a cap" (`DESIGN_SYSTEM/mixer-bar.md`).
+- **Close edit mode only when RECOMMEND succeeds, and keep `recommend` pure.** Why: the user must fix an error where they are, and the error is computed twice through `stateRef`. Where: `handleRecommend` in `KonomiApp.tsx`; `useKonomi.ts`. History: "Browse mode and edit mode are one" (`DESIGN_SYSTEM/mixer-bar.md`).
+- **Raise the Filter wrapper to `--z-popover` only while it is open.** Why: a nested z-index cannot escape its ancestor, and the closed trigger should not outrank the pool panel. Where: `ResultsFilterButton.tsx`; `--z-popover` in `globals.css`. History: "Level/Sort's third home: out of MixerBar" (`DESIGN_SYSTEM/mixer-bar.md`).
+- **Give anything outside the pool that must not close it a data attribute in the outside-click allowlist.** Why: opening the Filter popover closed the pool. Where: `data-results-filter` and its neighbors in `TagPoolOverlay.tsx`. History: "Level/Sort's third home: out of MixerBar" (`DESIGN_SYSTEM/mixer-bar.md`).
+
+## Gone from the code
+- The negative `marginTop` growth (`growableRef`, `growableFixedOverheadPx`), the `isStuck` attempt, `frozenReachability`, `isRowInteractionActive`, `editModeRef`, the `setPointerCapture` try/catch, the pool panel kept mounted under `max-h-0`.
+- `clampPoolPanelHeight`, `usePoolPanelMaxHeight`, `EDIT_MODE_FIXED_ROWS_HEIGHT` are still exported from `tagPoolPrefs.ts`, but no component calls them.
+
+## Not sure
+- Rules left out for space that still hold: a z-indexed box must be positioned (`MixerBar.tsx`); header items over the carousel need `relative z-[var(--z-raised)]` (`ResultsHeader.tsx`); `display` comes from one source (`IconButton` `display`, `ActionButton` `SIZE_CLASSES.sm`); focus moves with `preventScroll` (`TagPoolOverlay.tsx`); runtime heights go through `ScrollFadeArea` `heightPx`; pool section state lives in `tagPoolNavContext.tsx`; `SectionTabStrip` `visible` gates `scrollIntoView`; new vs existing counts come from `prevResultIds` (`useKonomi.ts`).
+- Stale comments: `TagPoolBody.tsx` still says it stays mounted under MixerBar's `max-h-0`, but the overlay unmounts when closed.

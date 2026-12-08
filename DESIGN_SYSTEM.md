@@ -158,4 +158,5 @@ stands here or in a part.
 
 - A new rule is one bullet here, with its reason and where it stands in the code; its story goes at the end of its part, under a heading that starts with its day.
 - A rule a later change reverses is taken out of here in the same commit; the part keeps the story.
+- A rule taken from a part is read against the code first: the history is in the order it happened, and its last word can be older than the code (the edit-panel machinery two parts describe was deleted whole).
 - No value goes in. This doc is held to 24,000 bytes (`python3 -I ~/Projects/claude-kit/tooling/project-shape.py --sizes`).

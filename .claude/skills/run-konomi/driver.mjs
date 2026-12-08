@@ -60,8 +60,10 @@ export async function launch({ width = 1400, height = 1000 } = {}) {
   return { browser, page, errors };
 }
 
-// Fresh contexts always hit the first-visit onboarding: a level must be
-// picked before the mixer controls exist. Idempotent — safe to call always.
+// Fresh contexts once hit a first-visit onboarding (a level had to be
+// picked before the mixer controls existed). The level now defaults and
+// lives in the Filter popover, so this finds nothing and returns; kept for
+// the callers that import it. Idempotent — safe to call always.
 export async function onboardIfNeeded(page) {
   const level = page.locator('button[aria-label="not my first rodeo 𓄀"]:visible');
   if (await level.count()) {

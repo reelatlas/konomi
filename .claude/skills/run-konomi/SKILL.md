@@ -13,7 +13,8 @@ description: >
 Next.js web app (routes `/anime` and `/film`). Driven headlessly via
 `.claude/skills/run-konomi/driver.mjs` — a playwright-core script with two
 built-in scenarios plus importable helpers for custom flows. All paths below
-are relative to the repo root. Verified end-to-end 2026-07-24 (macOS).
+are relative to the repo root. Verified end-to-end 2026-07-24 (macOS); `smoke`, `lockflow` and a pool
+open and close ran green again on 2026-12-08, on `/anime`.
 
 ## Prerequisites
 
@@ -65,9 +66,11 @@ lsof -ti:3000 -sTCP:LISTEN | xargs -r kill
 
 ## Gotchas
 
-- **First visit + tag density.** A fresh context shows the level selector in
-  the empty-state box; `onboardIfNeeded(page)` clicks anime's "not my first
-  rodeo 𓄀" when present. On /film the labels differ (Moviegoer/Film buff/
+- **First visit + tag density.** A fresh context starts at the DEFAULT level
+  "1" with the mixer already there: the level selector left the empty-state
+  box for the Filter popover, so no level has to be picked first (read in a
+  headless run, 2026-12-08). `onboardIfNeeded(page)` still clicks anime's
+  "not my first rodeo 𓄀" when it is visible and does nothing otherwise. On /film the labels differ (Moviegoer/Film buff/
   Cinephile) so that click silently no-ops and the level stays at the
   DEFAULT "1" — where only Genres/Reception/Franchise exist. Any pool/search
   scenario on film must seed the pref BEFORE goto:

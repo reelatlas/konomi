@@ -148,10 +148,11 @@ notices. See `AGENTS.md` `nextjs-agent-rules`.
 - `_sandbox/` code is never graduated into `src/` or referenced by real app code unless I explicitly confirm the idea. It may freely reuse the app's tokens/styles/formats/guidance or explore freely.
 ## Pick up here
 
-2026-12-08 · sean-m1. On `wip-2026-10`; its merge to `main` is mine (R1). The pass that brings this repo
-level with the kit (claude-kit R30) is in work: its record, with my calls, is
-`docs/proposals/2026-12-08-r30-level-with-kit.md`. Done so far: the design doc is rules and reasons,
-its history in `DESIGN_SYSTEM/`. Next in the pass: the tidy's fixes, the lessons check-in, the record.
+2026-12-08 · sean-m1. On `wip-2026-10`; its merge to `main` is mine (R1). The repo is level with the kit
+(claude-kit R30): the record is `docs/proposals/2026-12-08-r30-level-with-kit.md`, and its nine "My calls"
+wait for me, the index of `AGENTS.md`'s blocks and the fractional-borders call first. Five lessons in
+`docs/LEARNINGS.md` are marked `kit: pending` for a session in the kit. Next by the roadmap
+(`docs/PLAN.md`): R2, promote as one transaction, a piece of its own with its card.
 
 ## Profile (read by the global skills)
 
