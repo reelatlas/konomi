@@ -49,7 +49,7 @@ the parts and the tokens by role are in `docs/DESIGN-INVENTORY.md` (generated).
 ### Asset / icon creation
 
 Before creating or resizing icons, buttons, or control chrome:
-1. Follow `AGENTS.md` `webkit-icon-shimmer` (supporting-hygiene section) for
+1. Follow `AGENTS.md` KN2 (`webkit-icon-shimmer`, supporting-hygiene section) for
    sizing — whole/even boxes, uniform icon scale, shared tokens
 2. Match conventions in `src/components/konomi/icons.tsx`
 3. Stroked icons are fine — a design choice, not a rule
@@ -80,7 +80,7 @@ rAF, layout animation, drag/resize motion):
    decision to surface, not a default. (Motion is the usual choice for real,
    interruptible/gesture-driven motion; simpler CSS often wins for one-shot
    enter/exit and state toggles.) The 5-rung decision ladder in `AGENTS.md`
-   (`animation-and-dataviz-stack`) gives the default answer for each case — treat
+   (KN3, `animation-and-dataviz-stack`) gives the default answer for each case — treat
    it as the starting position to argue *from*, not an auto-decision that skips
    this surfacing step. The human check still happens; the ladder just tells you
    where to start the argument.
@@ -91,7 +91,7 @@ rAF, layout animation, drag/resize motion):
 4. If stroked icons live inside a container whose layout animates and they
    shimmer in Safari, the fix is to promote the **whole moving row** to its own
    compositor layer (`transform: translateZ(0)`), NOT per-frame pixel snapping
-   and NOT promoting individual icons. See `AGENTS.md` `webkit-icon-shimmer`.
+   and NOT promoting individual icons. See `AGENTS.md` KN2 (`webkit-icon-shimmer`).
 5. For project-specific animation history and lessons, search `DESIGN_SYSTEM/`
    (MixerBar, RollingLabel, Masthead, card enter/exit, etc.)
 
@@ -112,7 +112,7 @@ already tried and measured, and which checkpoint is the current one.
 
 Before building any visualization (bubble cluster, treemap, heatmap, etc.):
 - Hard rules — the d3=math / React=DOM / Motion=motion split, and the animation
-  ladder — live in `AGENTS.md` (`animation-and-dataviz-stack`). The structural
+  ladder — live in `AGENTS.md` (KN3 and KN4, `animation-and-dataviz-stack`). The structural
   split is locked; never reach for `d3-selection`/`d3-transition`/the `d3` monolith.
 - Precedent, token integration, and the running log of chart decisions live in
   `DESIGN_SYSTEM/motion-and-dataviz.md` ("Data viz (d3) — architecture & patterns"). The specifics
@@ -121,7 +121,7 @@ Before building any visualization (bubble cluster, treemap, heatmap, etc.):
 
 ### Product-wide geometry
 
-Whole-pixel structural geometry (per `AGENTS.md` `webkit-icon-shimmer`) is
+Whole-pixel structural geometry (per `AGENTS.md` KN2, `webkit-icon-shimmer`) is
 supporting hygiene for at-rest sharpness/centering — apply it with normal
 judgment when building UI, not as a harsh rule and not as a shimmer fix.
 
@@ -137,7 +137,7 @@ includes the ruled 2-tier target state) and diff measurements against
 
 This project uses a non-standard Next.js version. Before writing Next.js code,
 read the relevant guide in `node_modules/next/dist/docs/` and heed deprecation
-notices. See `AGENTS.md` `nextjs-agent-rules`.
+notices. See `AGENTS.md` KN1 (`nextjs-agent-rules`).
 
 ## _sandbox/ — experiment scratch (ignored by default)
 
@@ -176,7 +176,7 @@ homes:
   plan: docs/PLAN.md
   state: CLAUDE.md "Pick up here"
   research: docs/proposals/
-  rules: AGENTS.md (hard rules, each a named block)
+  rules: AGENTS.md "The rules, by id" (the hard rules, found by id; each stands whole below that index, KN5 in the data doc)
 parts: src/components/konomi/*.tsx; src/app/**/*.tsx
 tokens: src/lib/konomi/tokens.ts, src/lib/konomi/themes.ts, src/app/globals.css
 authorities:

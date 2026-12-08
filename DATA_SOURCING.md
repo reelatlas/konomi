@@ -235,8 +235,8 @@ This is a rule of this repo, and it stands here: a source that re-ranks is named
 moved forward only by decision. The worked example is `scripts/import-tmdb.ts`, whose head says the second
 half in its own words: re-running moves the snapshot forward, and when to do that is an explicit decision.
 It was kit backend B46 until 2026-12-08 (claude-kit R30: of the kit's 89 one-project principles I kept 83
-there and moved 6 to their repos; this is one of the six). It has no id of its own yet: this repo's rules take `KN` and a
-number when `AGENTS.md` gets its index (the record of 2026-12-08, my call 1).
+there and moved 6 to their repos; this is one of the six). Its id is `KN5`, in the index at the head of `AGENTS.md`
+(the record of 2026-12-08, my call 1).
 
 ---
 

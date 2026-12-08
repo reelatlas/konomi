@@ -25,7 +25,7 @@ practice stands. The form is the kit's, the same in every project
 | the lesson is about | its home |
 |---|---|
 | how we work here, and why; which doc to read for which task | `CLAUDE.md` (the router: "Before you build", "When to read other docs") |
-| a hard rule every session must follow | `AGENTS.md`, as a named `<!-- BEGIN:name -->` block |
+| a hard rule every session must follow | `AGENTS.md`, as a named `<!-- BEGIN:name -->` block, and one bullet in that file's index ("The rules, by id") with its `KN` id: a block with no bullet is not read by the kit's tool |
 | a component, layout, motion or WebKit lesson | the rule and its reason in `DESIGN_SYSTEM.md`, under its area; the cause and the fix at the end of that area's part in `DESIGN_SYSTEM/`, under a heading that starts with its day |
 | an API's measured limits, a data trap, an alternative tried and rejected | `DATA_SOURCING.md` §2 (measured capabilities), §4 (rejected alternatives), §5 ("Traps found in the data") |
 | a step, a selector or a gotcha for driving the app headless | `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" or "Troubleshooting" |
@@ -45,7 +45,7 @@ Newest at the bottom.
 
 - **My lessons before this log stand in the docs where I follow them; this log starts here.** Each kind keeps its home (the table above).
 - `DESIGN_SYSTEM.md`: each component's or area's section holds its bugs, their causes and their fixes (the WebKit lore, the scroll and gesture traps, the Motion migration, the identity contract); I search it by component and never read it whole.
-- `AGENTS.md`: the hard rules, as named blocks (`nextjs-agent-rules`, `webkit-icon-shimmer`, `animation-and-dataviz-stack`).
+- `AGENTS.md`: the hard rules, as named blocks (`nextjs-agent-rules`, `webkit-icon-shimmer`, `animation-and-dataviz-stack`), each found by its id (KN1 to KN5) in the index at the file's head.
 - `DATA_SOURCING.md`: the measured API facts (§2), the rejected alternatives (§4), the traps found in the data (§5) and the locked process rules for tags (§9).
 - `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" and "Troubleshooting": driving the app headless.
 - `SANDBOX_GRADUATIONS.md`: what shipped, changed or was reverted from `_sandbox/`; `docs/audits/SIZING_AUDIT.md` and `docs/proposals/` for baselines and open designs.

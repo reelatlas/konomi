@@ -81,7 +81,7 @@
      Recommend / MIN MATCH / the md icon buttons and TagSlot all line up on
      this one value. Whole + even (was 44.5px) so a centered icon's
      (box - icon)/2 offset is a whole number and lands on the device-pixel
-     grid — see AGENTS.md whole-pixel-geometry. Single source: never re-author
+     grid — see AGENTS.md KN2, whole-pixel hygiene. Single source: never re-author
      the literal in a component. */
   /* 40, down from 44 (user-ruled TRIAL 2026-07-27 after a 44-vs-40
      comparison): the offset shadows add 2-5px of visual weight beyond the
@@ -929,7 +929,7 @@
    animated (the fix for the Safari/WebKit stroke shimmer), with a press/expand
    that hid the promote/demote blip. 31e434c deleted the edit panel, nothing has
    set either class since, and the two rules were removed as dead. The rule
-   itself stands in AGENTS.md (`webkit-icon-shimmer`); the account, and the long
+   itself stands in AGENTS.md KN2 (`webkit-icon-shimmer`); the account, and the long
    comment that stood here, are in DESIGN_SYSTEM/mixer-bar.md and in git
    (`git show c55005a:src/app/globals.css`). The transition below is what is
    left of it: with no transform ever set on the row it does nothing, and it

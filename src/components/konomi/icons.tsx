@@ -159,7 +159,7 @@ export function GreaterEqualIcon({ className }: IconProps) {
     <svg
       className={className}
       // 12×16 — even/whole (was 13×17) so its centered offset lands on the
-      // device-pixel grid (AGENTS.md whole-pixel-geometry) and its 16px height
+      // device-pixel grid (AGENTS.md KN2, whole-pixel hygiene) and its 16px height
       // matches the neighbouring TagIcon. viewBox is 14×20 (non-square), so
       // 12×16 is the nearest even box; the tiny aspect change (0.75 vs 0.70)
       // is smaller than the squash it already had at 13×17 (0.76).
@@ -206,7 +206,7 @@ export function TagIcon({ className }: IconProps) {
 export function TagPoolIcon({ className }: IconProps) {
   return (
     // 16×16 — even/whole so the centered glyph's offset lands on the device-
-    // pixel grid (AGENTS.md whole-pixel-geometry). Kept identical to Check/
+    // pixel grid (AGENTS.md KN2, whole-pixel hygiene). Kept identical to Check/
     // Eraser/Dice and the Recommend play, this row's other icon-only glyphs, so
     // none reads a pixel off among the shared --control-h-md boxes. Same
     // viewBox — pure proportional scale, no path changes.

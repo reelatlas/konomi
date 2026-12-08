@@ -9,7 +9,7 @@ import type { NamedEase } from "./animationDebugStore";
 // to 60, distance 8→12, user-ruled). These are the SOURCE:
 // animationDebugStore's ANIMATION_DEBUG_DEFAULTS imports them, and the
 // animated components read the store, so a value is changed here and
-// nowhere else (AGENTS.md: timing/easing as named constants in a
+// nowhere else (AGENTS.md KN3: timing/easing as named constants in a
 // `*Tuning.ts`). The type import above is erased at build, so this file
 // and the store do not load each other in a circle.
 export const CARD_ANIM_DURATION_MS = 600;

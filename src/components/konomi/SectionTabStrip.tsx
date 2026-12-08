@@ -235,7 +235,7 @@ export function SectionTabStrip({
                   workhorse label size; primary:sub ratio 20:11 keeps the
                   two-tier read). leading-[16px] pinned so the line box is
                   whole (11 × 1.5 = 16.5 would be fractional — AGENTS.md
-                  whole-pixel-geometry); the anime Theme subsection group
+                  KN2, whole-pixel hygiene); the anime Theme subsection group
                   labels follow this register (TagPoolBody). */}
               <span className="inline-flex items-center gap-[var(--space-sm)]">
                 <span

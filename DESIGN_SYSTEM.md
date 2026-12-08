@@ -131,7 +131,7 @@ History: `DESIGN_SYSTEM/mixer-bar.md`; the retired edit-panel animation in `DESI
 
 ## Motion and data viz
 
-The rules are `AGENTS.md` ▸ `animation-and-dataviz-stack` and `webkit-icon-shimmer`. The case behind each
+The rules are `AGENTS.md` KN2 to KN4 (`webkit-icon-shimmer`, `animation-and-dataviz-stack`). The case behind each
 rung of the ladder, and the d3 patterns, are `DESIGN_SYSTEM/motion-and-dataviz.md`.
 
 ## Where this differs from the kit
