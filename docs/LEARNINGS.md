@@ -87,3 +87,4 @@ The resume headings: `DATA_SOURCING.md` ▸ "How to read this doc"; general, pro
 The driver's notes: `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" and "Test". The ladder: `src/lib/konomi/tagSearch.test.ts`.
 
 Audited: 2026-12-08 at 4e5d847, through "2026-12-08: the repo brought level with the kit: the design doc split, the first full tidy" (three entries, eleven lessons; every Promoted home read and found true by the session, not by a blind checker)
+Tidied: 2026-12-08 at 484ec21, full (fixed 14, for Sean 9, logged 4)
