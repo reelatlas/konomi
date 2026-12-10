@@ -65,11 +65,11 @@ Each was in a memory file on sean-m1 and in no repo file; its own date is in par
   - it runs from an isolated empty project with its own `.claude/`, not this repo, or the installed skills shadow the harness's temp command and score false misses
   - `num-workers` stays at 2 or under; 10 rate-limited the nested `claude -p` calls and every score read 0
 
-**Promoted:** the live link: `README.md` (top, "Production"). The audit against the config: `DATA_SOURCING.md` ▸ "STEP ⑤ IMPLEMENTATION" ▸ "RECEPTION GAP FOUND & FIXED", and the kit's `practices/testing-gates-and-shipping.md` (T42). The skill registry and the skill-creator traps: nothing: tool lessons true of any project, with no home in this repo; they stand in the kit's `practices/pitfalls.md` ▸ claude-code Kit rules, by the origins sweep of 2026-12-07: kit docs D46; kit testing T45.
+**Promoted:** the live link: `README.md` (top, "Production"). The audit against the config: `DATA_SOURCING.md` ▸ "STEP ⑤ IMPLEMENTATION" ▸ "RECEPTION GAP FOUND & FIXED", and the kit's `practices/testing-gates-and-shipping.md` (T42). The skill registry and the skill-creator traps: nothing: tool lessons true of any project, with no home in this repo; they stand in the kit's `practices/pitfalls.md` ▸ claude-code Kit rules, by the origins sweep of 2026-12-07: kit:D46; kit:T45.
 
 ### 2026-12-08: the repo brought level with the kit: the design doc split, the first full tidy
 
-The run's record: `docs/proposals/2026-12-08-r30-level-with-kit.md` (claude-kit R30).
+The run's record: `docs/proposals/2026-12-08-r30-level-with-kit.md` (kit:R30).
 
 - **A rule taken from a chronological design log is read against the code before it is kept.** `DESIGN_SYSTEM.md` was 703,688 bytes of history in the order it happened. Eight readers drafted the rules that still stand, each checking the code, and the doc's last word was not the code's in six places: MixerBar's whole edit-panel machinery, which two parts of the history (about 340 KB) describe as live, was deleted in 31e434c; `scrollableRef` no longer scrolls; card exit went back to CSS keyframes; LevelSelector's hints are `aria-label`, not `title`; a locked card's swap hint shows; the viewport-fit tokens are gone. The rules were written from the code, with the history as the reason.
 - **A word-for-word split is proven as a partition.** The split's script holds that the parts' line ranges cover every line of the old doc exactly once and that each part's body is byte for byte those lines, read from git: 2,195 of 2,195. A check that each old line is found somewhere in the new files passes when one of two equal lines, or a blank one, is lost.
@@ -79,11 +79,11 @@ The run's record: `docs/proposals/2026-12-08-r30-level-with-kit.md` (claude-kit 
 - **The driver skill's notes are true only as of their last run.** `run-konomi` said a fresh context must pick a level before the mixer exists; a headless run found the mixer there at once, the level defaulted, its selector moved to the Filter popover. It also said there was no test suite.
 - `tagSearch.ts`'s top comment gives "man" in "mank" as a substring match; by its own ladder, and in the code, it is a word-prefix. The new test holds the ladder; the comment's example is listed in the record.
 
-**Promoted:** the log against the code: `DESIGN_SYSTEM.md` ▸ "Keeping this doc", and the head of each part in `DESIGN_SYSTEM/` ("a disagreement is this log being old"); general, proposed for the kit's `practices/frontend-and-design-system.md` ▸ "The design-system doc" (refines F108), in the kit: kit frontend F108 (carried 2026-12-08, claude-kit R30).
-The partition: `docs/proposals/2026-12-08-r30/design-doc-split.py` (its first lines say what `prove` holds); general, proposed for the kit's `practices/docs-and-hygiene.md` ▸ "The docs/ set and the order among its files" (refines D8; the kit's own splits have E23), in the kit: kit docs D8 (carried 2026-12-08, claude-kit R30).
-The deleted names: nothing in this repo: what was left is fixed or listed in the record; general, proposed for the kit's `tidy` skill, step 5, beside "After a rename, search the old name everywhere it can hide" (new), in the kit: the `tidy` skill, step 5 (carried 2026-12-08, claude-kit R30).
-Tailwind and a class in a comment: `DESIGN_SYSTEM.md` ▸ "Tokens and type" ("Never write a bracketed arbitrary-value class shape as an example"); general, proposed for the kit's `practices/pitfalls.md` ▸ tailwind (new, beside K137), in the kit: kit pitfalls K150 (carried 2026-12-08, claude-kit R30).
-The resume headings: `DATA_SOURCING.md` ▸ "How to read this doc"; general, proposed for the kit's `practices/docs-and-hygiene.md` ▸ "The state file: first read, last written" (new; nearest D5), in the kit: kit docs D64 (carried 2026-12-08, claude-kit R30).
+**Promoted:** the log against the code: `DESIGN_SYSTEM.md` ▸ "Keeping this doc", and the head of each part in `DESIGN_SYSTEM/` ("a disagreement is this log being old"); general, proposed for the kit's `practices/frontend-and-design-system.md` ▸ "The design-system doc" (refines F108), in the kit: kit:F108 (carried 2026-12-08, kit:R30).
+The partition: `docs/proposals/2026-12-08-r30/design-doc-split.py` (its first lines say what `prove` holds); general, proposed for the kit's `practices/docs-and-hygiene.md` ▸ "The docs/ set and the order among its files" (refines D8; the kit's own splits have E23), in the kit: kit:D8 (carried 2026-12-08, kit:R30).
+The deleted names: nothing in this repo: what was left is fixed or listed in the record; general, proposed for the kit's `tidy` skill, step 5, beside "After a rename, search the old name everywhere it can hide" (new), in the kit: the `tidy` skill, step 5 (carried 2026-12-08, kit:R30).
+Tailwind and a class in a comment: `DESIGN_SYSTEM.md` ▸ "Tokens and type" ("Never write a bracketed arbitrary-value class shape as an example"); general, proposed for the kit's `practices/pitfalls.md` ▸ tailwind (new, beside K137), in the kit: kit:K150 (carried 2026-12-08, kit:R30).
+The resume headings: `DATA_SOURCING.md` ▸ "How to read this doc"; general, proposed for the kit's `practices/docs-and-hygiene.md` ▸ "The state file: first read, last written" (new; nearest D5), in the kit: kit:D64 (carried 2026-12-08, kit:R30).
 The driver's notes: `.claude/skills/run-konomi/SKILL.md` ▸ "Gotchas" and "Test". The ladder: `src/lib/konomi/tagSearch.test.ts`.
 
 Audited: 2026-12-08 at 4e5d847, through "2026-12-08: the repo brought level with the kit: the design doc split, the first full tidy" (three entries, eleven lessons; every Promoted home read and found true by the session, not by a blind checker)
@@ -91,18 +91,18 @@ Tidied: 2026-12-08 at 484ec21, full (fixed 14, for Sean 9, logged 4)
 
 ### 2026-12-08: my answers to the pass's calls done: the index of AGENTS.md, the dead variants and props
 
-The record: `docs/proposals/2026-12-08-r30-level-with-kit.md` ▸ "My answers, done" (claude-kit R30).
+The record: `docs/proposals/2026-12-08-r30-level-with-kit.md` ▸ "My answers, done" (kit:R30).
 
 - **A rules home written as long blocks is read through its index's heading.** `AGENTS.md`'s blocks open with a `# ` title and hold `## ` headings, and the kit's tool marks a section "as written" only above a `##` to `######` heading, ending at the next heading of that level; so the blocks could not be marked without lines added inside each. The Profile's `rules:` line names the index's heading instead (`AGENTS.md "The rules, by id"`): the tool reads the five bullets and leaves the blocks alone, byte for byte. What it costs: the tool no longer reads the blocks' own list items, so a question finds a block only through its bullet's words, and the bullet's body names what the block holds.
 - **A constant a store imports stands in a file that does not import the store.** `ROLL_DURATION_MS` was in `RollingLabel.tsx`, which imports `animationDebugStore`; the store importing it back would have loaded the two in a circle, with the constant not yet set when the store's defaults are built. It moved to `rollTuning.ts`; `cardAnimTuning.ts` takes the store's ease type with a type-only import, which the build erases.
 
-**Promoted:** the index's heading: `CLAUDE.md` ▸ Profile, `homes.rules`, and the head of `AGENTS.md`; general, proposed for the kit's `reshape` skill ▸ "In a project", its last bullet (a rules home of long blocks: the index stands under a heading the Profile names, since an as-written mark cannot hold a block that opens with a `# ` title), in the kit: the `reshape` skill ▸ "In a project", its last bullet (carried 2026-12-08, claude-kit R31).
+**Promoted:** the index's heading: `CLAUDE.md` ▸ Profile, `homes.rules`, and the head of `AGENTS.md`; general, proposed for the kit's `reshape` skill ▸ "In a project", its last bullet (a rules home of long blocks: the index stands under a heading the Profile names, since an as-written mark cannot hold a block that opens with a `# ` title), in the kit: the `reshape` skill ▸ "In a project", its last bullet (carried 2026-12-08, kit:R31).
 The constant and the store: `src/components/konomi/rollTuning.ts` (its comment) and `cardAnimTuning.ts` (its first lines).
 
 ### 2026-12-08: a lesson of the first tidy that this log lacked
 
-It stood only in the record: `docs/proposals/2026-12-08-r30-level-with-kit.md` ▸ "Where the kit fell short" (claude-kit R30). The kit's closing pass (R31) read this log against what the kit holds and found it had no entry.
+It stood only in the record: `docs/proposals/2026-12-08-r30-level-with-kit.md` ▸ "Where the kit fell short" (kit:R30). The kit's closing pass (R31) read this log against what the kit holds and found it had no entry.
 
 - **On a branch that holds experiments, dead code is what the repo's own record says is dead.** `wip-2026-10` holds my experiments, so a thing with no caller may be one in progress, and a tidy cannot tell the two apart by callers alone. What told them apart in the first full tidy: a commit that removed the callers on purpose (31e434c, MixerBar's edit mode deleted "rather than left dormant") or a comment that says "was". A thing the record calls dead is removed; anything else is listed for me, not removed.
 
-**Promoted:** nothing in this repo: the record holds what was removed and what was listed, and the practice is a step of the tidy this repo runs; general, in the kit: the `tidy` skill, step 5 (carried 2026-12-08, claude-kit R30).
+**Promoted:** nothing in this repo: the record holds what was removed and what was listed, and the practice is a step of the tidy this repo runs; general, in the kit: the `tidy` skill, step 5 (carried 2026-12-08, kit:R30).

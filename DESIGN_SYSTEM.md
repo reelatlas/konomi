@@ -141,7 +141,7 @@ Four rules of the kit's frontend practice this project does another way, on purp
 - **F60: the header's ladder is in viewport breakpoints.** The reason is the header rule above; the card height and the empty state do use container queries.
 - **F76: the default theme loads three faces.** Anton, Zen Kaku Gothic New and IBM Plex Mono, self-hosted through `next/font` (`src/app/layout.tsx`).
 - **F18: three one-offs stand, each commented at its site.** The scroll glyph's size (`ScrollFadeArea.tsx`), the theme swatch's inline gradient (`ThemeSwitcher.tsx`), the masthead's shadow morph (`Masthead.tsx`).
-- **F5: the sizing audit's artifact view may lag its file.** The file wins (kit docs D9): `docs/audits/SIZING_AUDIT.md`.
+- **F5: the sizing audit's artifact view may lag its file.** The file wins (kit:D9): `docs/audits/SIZING_AUDIT.md`.
 
 ## Where each section went
 

@@ -149,10 +149,10 @@ notices. See `AGENTS.md` KN1 (`nextjs-agent-rules`).
 ## Pick up here
 
 2026-12-08 · sean-m1. On `wip-2026-10`; its merge to `main` is mine (R1). The repo is level with the kit
-(claude-kit R30) and my answers to its nine calls are done: `docs/proposals/2026-12-08-r30-level-with-kit.md`
+(kit:R30) and my answers to its nine calls are done: `docs/proposals/2026-12-08-r30-level-with-kit.md`
 ▸ "My answers, done", with four small things new for me. `AGENTS.md` has its index (KN1 to KN5). Waiting:
 the eight unread tokens on R26; konomi's card in idea-pad, with that repo's session. No lesson waits for
-the kit (the last was carried at claude-kit R31). Due at the next start: a tidy and a lessons check-in (R4
+the kit (the last was carried at kit:R31). Due at the next start: a tidy and a lessons check-in (R4
 and R7 reached Done); the design inventory is one place behind the kit's tool. Next by the roadmap (`docs/PLAN.md`): R2, promote as one
 transaction, a piece of its own with its card.
 

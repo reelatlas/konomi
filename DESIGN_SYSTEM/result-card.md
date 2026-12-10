@@ -1,7 +1,7 @@
 # Design system log: ResultCard
 
-History, moved word for word from `DESIGN_SYSTEM.md` on 2026-12-08 (claude-kit R30), when that doc went back to rules and
-reasons under its size rule (kit frontend F108). It holds card enter and exit, the stagger, locked-card FLIP, the empty-state box, the timing rework, TagCountBadge, and the back face (description, streaming chips, title).
+History, moved word for word from `DESIGN_SYSTEM.md` on 2026-12-08 (kit:R30), when that doc went back to rules and
+reasons under its size rule (kit:F108). It holds card enter and exit, the stagger, locked-card FLIP, the empty-state box, the timing rework, TagCountBadge, and the back face (description, streaming chips, title).
 
 Read by search, by component or by symptom. A value written here is what was true the day it was written:
 the code is the source (`src/lib/konomi/tokens.ts`, `themes.ts`, `src/app/globals.css`, the `*Tuning.ts` files),
